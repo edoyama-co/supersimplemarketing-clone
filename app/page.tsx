@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LeadButton, LeadDialog } from "./LeadCta";
 
-const BOOKING_URL = "https://tidycal.com/edoyama/15-minute-meeting";
+const BOOKING_URL = "https://tidycal.com/edoyama/quick-connect";
 
 const GreenButton = LeadButton;
 
