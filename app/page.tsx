@@ -1,28 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LeadButton, LeadDialog } from "./LeadCta";
 
-const BOOKING_URL = "https://tidycal.com/edoyama/30-minute-meeting";
+const BOOKING_URL = "https://tidycal.com/edoyama/15-minute-meeting";
 
-function GreenButton({
-  children,
-  className = "",
-  href = BOOKING_URL,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  href?: string;
-}) {
-  return (
-    <Link
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-block bg-green hover:bg-green-hover text-white font-heading font-bold text-[15px] md:text-[20px] px-5 py-4 rounded-[25px] transition-colors text-center ${className}`}
-    >
-      {children}
-    </Link>
-  );
-}
+const GreenButton = LeadButton;
 
 /* ============================================================
    NAV
@@ -58,7 +40,9 @@ function Nav() {
           >
             Contact
           </Link>
-          <GreenButton className="text-[15px]!">Book a FREE call</GreenButton>
+          <GreenButton className="text-[15px]!">
+            See where you rank on Google
+          </GreenButton>
         </div>
       </div>
     </nav>
@@ -98,13 +82,13 @@ function Hero() {
               className="font-heading font-bold text-[33px] md:text-[55px] text-white leading-[1.3] mb-4"
               style={{ textShadow: "2px 2px 2px #787878" }}
             >
-              Create a Marketing Message that Works.
+              Get Calls From Google.
             </h1>
             <h2 className="font-body font-bold text-[25px] md:text-[30px] text-navy leading-[1.3] mb-6">
-              Clarify your message, build your platform, and grow your business
-              with confidence.
+              Google is the #1 website in the world. We make sure it sends
+              customers to you, not your competition.
             </h2>
-            <GreenButton>Schedule a FREE call</GreenButton>
+            <GreenButton>See where you rank on Google</GreenButton>
           </div>
 
           {/* Right image (desktop) */}
@@ -129,9 +113,9 @@ function Hero() {
    ============================================================ */
 function ServicePills() {
   const pills = [
-    "FOCUSED GROWTH PROGRAMS",
-    "ONE-ON-ONE COACHING",
-    "KEYNOTES AND WORKSHOPS",
+    "LOCAL SEO",
+    "REVIEW MAGNETS",
+    "GOOGLE BUSINESS PROFILE",
   ];
 
   return (
@@ -161,16 +145,16 @@ function ServicePills() {
 function ProblemSection() {
   const problems = [
     {
-      title: "Stalled growth:",
-      desc: "You struggle to attract new customers and close sales.",
+      title: "Missed calls:",
+      desc: "People search for what you do every single day, and they call whoever Google shows them first.",
     },
     {
-      title: "Confused Customers:",
-      desc: "Your audience doesn\u2019t understand what you offer or how it helps them.",
+      title: "A stale listing:",
+      desc: "Few reviews, old photos, no activity. Google quietly stops showing you.",
     },
     {
-      title: "Hidden Losses:",
-      desc: "Worst of all, you miss opportunities you never knew you had.",
+      title: "Hidden losses:",
+      desc: "Worst of all, you never see the customers you never got.",
     },
   ];
 
@@ -180,13 +164,14 @@ function ProblemSection() {
         {/* Heading */}
         <div className="text-center mb-8">
           <h2 className="font-heading font-bold text-[40px] md:text-[53px] text-black leading-[1.2] mb-4">
-            Is Your Marketing{" "}
-            <em className="text-red not-italic">Losing You Money?</em>
+            Is Your Business{" "}
+            <em className="text-red not-italic">Invisible on Google?</em>
           </h2>
           <p className="font-body text-[25px] md:text-[41px] text-navy leading-[1.1]">
             <strong>
-              When your message is unclear, your audience is confused, and{" "}
-              <em className="text-navy">confusion kills momentum</em>.
+              No one googles &ldquo;plumber near me&rdquo; for fun.
+              <br />
+              <em className="text-navy">Those are customers ready to book.</em>
             </strong>
           </p>
         </div>
@@ -204,7 +189,7 @@ function ProblemSection() {
         </div>
 
         <div className="text-center">
-          <GreenButton>Schedule a FREE call</GreenButton>
+          <GreenButton>See where you rank on Google</GreenButton>
         </div>
       </div>
     </section>
@@ -217,16 +202,16 @@ function ProblemSection() {
 function SolutionsSection() {
   const solutions = [
     {
-      heading: "Fix Your Message",
-      body: "The Video Momentum Program is a six-month coaching program to help you craft a clear and compelling message through video, grow your audience, and connect with confidence.",
+      heading: "Reviews on Autopilot",
+      body: "Your own review link and QR code make leaving a review a 20 second favor for your happy customers. Fresh reviews are the single biggest signal Google looks for, and your customers already want to give them.",
     },
     {
-      heading: "Empower the Messenger",
-      body: "The Purpose and Platform Retreat is a transformational six-day retreat to help you rediscover your purpose, clarify your strengths, and build influence with confidence.",
+      heading: "A Listing That Works",
+      body: "We tune up your Google Business Profile: the right categories, current photos, a fresh post every month, and a reply to every review within a day. Google rewards businesses that look alive, because most don't.",
     },
     {
-      heading: "Grow Your Business",
-      body: "Our Business Made Simple coaching program helps you build your business like an airplane to go fast and far, and ensures every part works together to keep you moving forward.",
+      heading: "Proof Every Month",
+      body: "Once a month you get one simple email: a map of where you rank across your city, the reviews that came in, and the calls and clicks your listing produced. You see it working, or we see what to fix.",
     },
   ];
 
@@ -247,12 +232,12 @@ function SolutionsSection() {
         {/* Big heading */}
         <div className="text-center mb-12 rounded-t-[20px]">
           <h2 className="font-heading text-[25px] md:text-[48px] text-black leading-[1.2] mb-2">
-            <strong>You Don&apos;t Have To Figure</strong>
+            <strong>If You&apos;re Not Getting Calls From Google,</strong>
             <br />
-            <strong>It Out On Your Own.</strong>
+            <strong>It Can Be a Quick and Easy Fix.</strong>
           </h2>
           <p className="font-heading font-bold text-red text-[25px] md:text-[48px]">
-            <em>We Can Help.</em>
+            <em>Here&apos;s What We Do.</em>
           </p>
         </div>
 
@@ -271,7 +256,7 @@ function SolutionsSection() {
         </div>
 
         <div className="text-center rounded-b-[25px] pb-[40px]">
-          <GreenButton>Schedule a FREE call</GreenButton>
+          <GreenButton>See where you rank on Google</GreenButton>
         </div>
       </div>
     </section>
@@ -279,7 +264,7 @@ function SolutionsSection() {
 }
 
 /* ============================================================
-   ABOUT / TESTIMONIAL SECTION
+   ABOUT / CASE STUDY SECTION
    ============================================================ */
 function AboutSection() {
   return (
@@ -300,41 +285,31 @@ function AboutSection() {
               <strong>Ed Oyama,</strong>
             </p>
             <p className="font-body text-[20px] md:text-[24px] text-navy font-medium italic">
-              Business Made Simple Certified Coach,
+              Marketing Consultant and Keynote Speaker
             </p>
             <p className="font-body text-[20px] md:text-[24px] text-navy font-medium italic">
-              Consultant and Keynote Speaker
+              Gardena, California
             </p>
-            <div className="mt-4">
-              <Image
-                src="/images/bms-badge.png"
-                alt="Business Made Simple Certified"
-                width={100}
-                height={100}
-                className="mx-auto"
-              />
-            </div>
           </div>
 
-          {/* Right: testimonial */}
+          {/* Right: case study */}
           <div className="md:w-1/2">
             <h2 className="font-heading text-[28px] md:text-[45px] text-black leading-[1.2] mb-6">
-              <strong>We help businesses around the world.</strong>
+              <strong>Does it actually work?</strong>
             </h2>
             <p className="font-body text-[20px] md:text-[24px] text-navy leading-[1.3] font-medium mb-6">
-              <strong>&ldquo;Ed is such a joy to work with.</strong> You can
-              tell he loves what he does. I came with ZERO experience... he
-              patiently and strategically walked me through the best way to get
-              my message out there!&rdquo;
+              <strong>We did this for a home dog groomer</strong>{" "}
+              in Rancho Santa Margarita. She went to the top 3 on Google in under two
+              months. Months later, with zero extra effort on her part,
+              she&apos;s still there, and the calls still come.
             </p>
-            <p className="font-body text-[24px] text-navy font-medium">
-              <strong className="text-orange">Sam Lee,</strong>
-            </p>
-            <p className="font-body text-[24px] text-navy font-medium">
-              <strong className="text-orange">Author and Speaker</strong>
+            <p className="font-body text-[20px] md:text-[24px] text-navy leading-[1.3] font-medium mb-6">
+              I run a small business too. I ignored this stuff for years because
+              it sounded like a whole project. It isn&apos;t. It&apos;s a
+              handful of things done right, and then kept right.
             </p>
             <div className="mt-8">
-              <GreenButton>Schedule a FREE call</GreenButton>
+              <GreenButton>See where you rank on Google</GreenButton>
             </div>
           </div>
         </div>
@@ -388,18 +363,18 @@ function HowItWorks() {
   const steps = [
     {
       step: "Step 1.",
-      heading: "Book Your Free Discovery Call",
-      desc: "Let\u2019s talk about your goals, what\u2019s holding you back, and how we can help you move forward.",
+      heading: "See Where You Rank",
+      desc: "Send us your business name. We'll send back a simple map of where you show up on Google across your city, free. No call required, no strings.",
     },
     {
       step: "Step 2.",
-      heading: "Get Your Customized Action Plan",
-      desc: "Receive expert guidance tailored to help you craft your message, build your platform and your business.",
+      heading: "We Fix Your Google",
+      desc: "Listing tuned up, review link and QR code set up. You approve it. That's your whole job.",
     },
     {
       step: "Step 3.",
-      heading: "Put the Plan into Action and Win",
-      desc: "With our coaching and support, you\u2019ll connect with your audience and grow your business with confidence.",
+      heading: "The Calls Come",
+      desc: "Your happy customers do the rest, one 20 second review at a time. Every month you get one email showing where you rank and what came in.",
     },
   ];
 
@@ -422,7 +397,7 @@ function HowItWorks() {
             <strong>How does it work?</strong>
           </h2>
           <p className="font-body text-[23px] text-navy">
-            Your growth plan has three simple steps.
+            Three simple steps, and only one of them involves you.
           </p>
         </div>
 
@@ -443,7 +418,7 @@ function HowItWorks() {
         </div>
 
         <div className="text-center rounded-b-[25px] pb-[40px]">
-          <GreenButton>Schedule a FREE call</GreenButton>
+          <GreenButton>See where you rank on Google</GreenButton>
         </div>
       </div>
     </section>
@@ -474,21 +449,31 @@ function CtaSection() {
           <div className="md:w-1/2">
             <h2 className="font-heading text-[32px] md:text-[38px] text-black leading-[1.2] mb-6">
               <strong>
-                Create the Life and Business You Truly Want.
+                Stop Losing Customers You Never Knew You Had.
               </strong>
             </h2>
             <p className="font-body text-[18px] md:text-[21px] text-navy leading-[1.5] mb-4">
-              Your business deserves a message that works. With Super Simple
-              Marketing, you&apos;ll gain clarity and confidence in how you
-              communicate, helping you attract more clients and close more sales.
+              Simple, honest pricing: $99 to set everything up, then $29 a
+              month to keep your reviews coming, your listing fresh, and your
+              monthly proof email landing. The cheapest comparable tool out
+              there is $75 a month, and it doesn&apos;t come with a human.
             </p>
             <p className="font-body text-[18px] md:text-[21px] text-navy leading-[1.5] mb-8">
-              Don&apos;t let confusion hold your business back. Schedule a free
-              call today, and let&apos;s start building a marketing strategy
-              that actually drives results.
+              Start with a free look at where you rank. If it shows
+              you&apos;re already winning Google, we&apos;ll tell you that and
+              shake your hand. If it doesn&apos;t, you&apos;ll know exactly
+              what it&apos;s costing you.
             </p>
-            <div className="text-center md:text-left">
-              <GreenButton>Schedule a FREE call</GreenButton>
+            <div className="text-center md:text-left flex flex-col md:flex-row items-center gap-4">
+              <GreenButton>See where you rank on Google</GreenButton>
+              <Link
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-heading font-bold text-[16px] text-navy hover:text-green underline transition-colors"
+              >
+                or book a quick 15 minute call
+              </Link>
             </div>
           </div>
         </div>
@@ -515,49 +500,37 @@ function FooterLinks() {
               className="mb-4"
             />
             <p className="font-body text-[14px] text-navy font-medium leading-[1.3]">
-              As a business coach that specializes in marketing and messaging, Ed
-              Oyama helps businesses fix their marketing so they can sit back,
-              relax, and let their marketing bring them new clients like
-              clockwork.
+              Super Simple Marketing helps local businesses get found on
+              Google, the #1 website in the world, so the customers already
+              searching for them become the customers who call.
             </p>
           </div>
 
           {/* Nav links */}
           <div className="md:w-[31%] pl-0 md:pl-10">
-            <p className="font-body text-[20px] text-navy font-bold mb-2">
-              About
-            </p>
             <p className="font-body text-[20px] text-navy leading-[1.5]">
-              Services
-            </p>
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              <Link
-                href="https://edoyama.com/gg"
-                className="text-black hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Small Business Growth Group
+              <Link href="#about" className="text-black hover:underline">
+                About
               </Link>
             </p>
             <p className="font-body text-[20px] text-navy leading-[1.5]">
-              Other Coaching Packages
+              <Link href="#contact" className="text-black hover:underline">
+                Contact
+              </Link>
             </p>
           </div>
 
           {/* Legal links */}
           <div className="md:w-[33%] pl-0 md:pl-10">
             <p className="font-body text-[20px] text-navy leading-[1.5]">
-              Terms of Service
+              <Link href="/terms" className="text-black hover:underline">
+                Terms of Service
+              </Link>
             </p>
             <p className="font-body text-[20px] text-navy leading-[1.5]">
-              Privacy Policy
-            </p>
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              Terms of Use
-            </p>
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              Disclaimers
+              <Link href="/privacy" className="text-black hover:underline">
+                Privacy Policy
+              </Link>
             </p>
           </div>
         </div>
@@ -572,18 +545,13 @@ function FooterLinks() {
 function CopyrightFooter() {
   const socials = [
     {
-      icon: "/images/social-ig.png",
-      url: "https://instagram.com/supersimplemarketing",
-      alt: "Instagram",
-    },
-    {
       icon: "/images/social-fb.png",
       url: "https://www.facebook.com/supersimplemarketing.net",
       alt: "Facebook",
     },
     {
       icon: "/images/social-yt.png",
-      url: "https://www.youtube.com/@supersimplemarketing",
+      url: "https://www.youtube.com/@itsedoyama",
       alt: "YouTube",
     },
     {
@@ -597,7 +565,7 @@ function CopyrightFooter() {
     <footer className="bg-black py-4">
       <div className="max-w-[1170px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-gray-footer text-[12px] text-center md:text-left">
-          Copyright 2024 | Super Simple Marketing | All Rights Reserved
+          Copyright 2026 | Super Simple Marketing | All Rights Reserved
         </p>
         <div className="flex items-center gap-3">
           {socials.map((s) => (
@@ -640,6 +608,7 @@ export default function Home() {
       <CtaSection />
       <FooterLinks />
       <CopyrightFooter />
+      <LeadDialog />
     </>
   );
 }

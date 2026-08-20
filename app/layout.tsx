@@ -15,14 +15,14 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Super Simple Marketing",
+  title: "Super Simple Marketing | Get Calls From Google",
   description:
-    "Ed Oyama and the team at Super Simple Marketing help small businesses clarify their message to attract clients and drive growth.",
+    "Local SEO made simple. Google is the #1 website in the world, and we make sure it sends customers to you. Reviews, Google Business Profile, and monthly proof it's working.",
   authors: [{ name: "Ed Oyama" }],
   openGraph: {
-    title: "Super Simple Marketing",
+    title: "Super Simple Marketing | Get Calls From Google",
     description:
-      "Ed Oyama and the team at Super Simple Marketing help small businesses clarify their message to attract clients and drive growth.",
+      "Local SEO made simple. Google is the #1 website in the world, and we make sure it sends customers to you. Reviews, Google Business Profile, and monthly proof it's working.",
     type: "website",
     images: ["/images/ed-headshot.jpeg"],
   },
