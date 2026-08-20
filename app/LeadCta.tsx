@@ -28,21 +28,22 @@ export function LeadButton({
   );
 }
 
-export function LeadDialog() {
+export function LeadForm({
+  source,
+  onDone,
+}: {
+  source?: string;
+  onDone?: () => void;
+}) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
-
-  function close() {
-    const d = document.getElementById(DIALOG_ID) as HTMLDialogElement | null;
-    d?.close();
-    if (status === "sent") setStatus("idle");
-  }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
+    if (source) data.source = source;
 
     setStatus("sending");
     // The thank-you state must only appear after the backend confirms delivery.
@@ -68,50 +69,34 @@ export function LeadDialog() {
   const labelClass =
     "block text-left font-body text-[14px] text-navy font-bold mb-1";
 
+  if (status === "sent") {
+    return (
+      <div className="text-center py-6">
+        <h3 className="font-heading font-bold text-[24px] text-navy mb-3">
+          Got it!
+        </h3>
+        <p className="font-body text-[17px] text-navy leading-[1.5] mb-6">
+          Your map is on the way. We usually send it within one business day.
+          Keep an eye out for an email from ed@edodesign.co.
+        </p>
+        {onDone && (
+          <button
+            type="button"
+            onClick={() => {
+              setStatus("idle");
+              onDone();
+            }}
+            className="inline-block cursor-pointer bg-green hover:bg-green-hover text-white font-heading font-bold text-[16px] px-5 py-3 rounded-[25px] transition-colors"
+          >
+            Done
+          </button>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <dialog
-      id={DIALOG_ID}
-      className="m-auto w-[92vw] max-w-[480px] rounded-[10px] p-0 border-0"
-      style={{ boxShadow: "2px 2px 15px rgba(0,0,0,0.3)" }}
-    >
-      <div className="relative p-6 md:p-8">
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Close"
-          className="absolute top-3 right-4 text-[26px] leading-none text-navy hover:text-green cursor-pointer"
-        >
-          &times;
-        </button>
-
-        {status === "sent" ? (
-          <div className="text-center py-6">
-            <h3 className="font-heading font-bold text-[24px] text-navy mb-3">
-              Got it!
-            </h3>
-            <p className="font-body text-[17px] text-navy leading-[1.5] mb-6">
-              Your map is on the way. We usually send it within one business
-              day. Keep an eye out for an email from ed@edodesign.co.
-            </p>
-            <button
-              type="button"
-              onClick={close}
-              className="inline-block cursor-pointer bg-green hover:bg-green-hover text-white font-heading font-bold text-[16px] px-5 py-3 rounded-[25px] transition-colors"
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          <>
-            <h3 className="font-heading font-bold text-[22px] md:text-[26px] text-navy mb-2 pr-6">
-              See where you rank on Google
-            </h3>
-            <p className="font-body text-[15px] text-navy leading-[1.4] mb-5">
-              Tell us where to look and where to send it. Free, no call, no
-              strings.
-            </p>
-
-            <form onSubmit={submit}>
+    <form onSubmit={submit}>
               <div className="mb-3">
                 <label htmlFor="lead-name" className={labelClass}>
                   Your name
@@ -200,9 +185,39 @@ export function LeadDialog() {
               <p className="mt-3 text-center font-body text-[12px] text-[#8a959b]">
                 No spam, no obligation. We look, we send it, that&apos;s it.
               </p>
-            </form>
-          </>
-        )}
+    </form>
+  );
+}
+
+export function LeadDialog() {
+  function close() {
+    const d = document.getElementById(DIALOG_ID) as HTMLDialogElement | null;
+    d?.close();
+  }
+
+  return (
+    <dialog
+      id={DIALOG_ID}
+      className="m-auto w-[92vw] max-w-[480px] rounded-[10px] p-0 border-0"
+      style={{ boxShadow: "2px 2px 15px rgba(0,0,0,0.3)" }}
+    >
+      <div className="relative p-6 md:p-8">
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close"
+          className="absolute top-3 right-4 text-[26px] leading-none text-navy hover:text-green cursor-pointer"
+        >
+          &times;
+        </button>
+        <h3 className="font-heading font-bold text-[22px] md:text-[26px] text-navy mb-2 pr-6">
+          See where you rank on Google
+        </h3>
+        <p className="font-body text-[15px] text-navy leading-[1.4] mb-5">
+          Tell us where to look and where to send it. Free, no call, no
+          strings.
+        </p>
+        <LeadForm source="homepage" onDone={close} />
       </div>
     </dialog>
   );

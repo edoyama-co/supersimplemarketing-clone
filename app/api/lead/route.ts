@@ -20,6 +20,7 @@ export async function POST(req: Request) {
   const email = clean(data.email);
   const phone = clean(data.phone);
   const website = clean(data.website);
+  const source = clean(data.source);
 
   if (!name || !business || !email) {
     return Response.json({ ok: false, error: "missing fields" }, { status: 400 });
@@ -32,6 +33,7 @@ export async function POST(req: Request) {
     `Email: ${email}`,
     phone ? `Phone: ${phone}` : null,
     website ? `Website: ${website}` : null,
+    source ? `Source: ${source}` : null,
     "Next: run rank-grid.py and reply with their map.",
   ]
     .filter(Boolean)
