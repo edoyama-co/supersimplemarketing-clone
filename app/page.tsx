@@ -1,100 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LeadButton, LeadDialog } from "./LeadCta";
-
-const BOOKING_URL = "https://tidycal.com/edoyama/quick-connect";
-const WORKSHOP_URL = "https://edoyama.com/next10";
+import { OFFERS } from "./offers-data";
+import {
+  BOOKING_URL,
+  WORKSHOP_URL,
+  wrap,
+  OrangeButton,
+  OutlineButton,
+  Nav,
+  Footer,
+} from "./v3-ui";
 
 /* v3 look (Dec 2026): cream ground, orange "s" bubble, yellow mascot,
    chunky rounded Figtree, flat color-block cards. Look book:
    ssm-web-3b-mix-cta-photos.jpg */
 
-const wrap = "max-w-[1200px] mx-auto px-5 md:px-8";
-
-function OrangeButton({
-  children = "Book a free 15-minute call",
-  className = "",
-  href = BOOKING_URL,
-}: {
-  children?: React.ReactNode;
-  className?: string;
-  href?: string;
-}) {
-  const external = href.startsWith("http");
-  return (
-    <Link
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-block bg-ssm-orange hover:bg-ssm-orange-hover text-white font-chunky! font-extrabold text-[17px] md:text-[20px] px-7 py-4 rounded-full whitespace-nowrap transition-colors text-center ${className}`}
-    >
-      {children}
-    </Link>
-  );
-}
-
-function OutlineButton({
-  children,
-  href,
-  className = "",
-}: {
-  children: React.ReactNode;
-  href: string;
-  className?: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`inline-block border-[3px] border-ink text-ink hover:bg-ink hover:text-ssm-cream font-chunky! font-extrabold text-[17px] md:text-[20px] px-7 py-[13px] rounded-full whitespace-nowrap transition-colors text-center ${className}`}
-    >
-      {children}
-    </Link>
-  );
-}
-
-/* ============================================================
-   NAV
-   ============================================================ */
-function Nav() {
-  return (
-    <nav className="bg-ssm-cream/95 backdrop-blur sticky top-0 z-50 border-b border-ink/5">
-      <div className={`${wrap} py-3 md:py-5 flex items-center justify-between gap-4`}>
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <Image
-            src="/images/v3/logo-s.png"
-            alt=""
-            width={96}
-            height={96}
-            className="h-[42px] w-[42px] md:h-[60px] md:w-[60px]"
-            priority
-          />
-          <span className="font-chunky! font-black text-ink text-[17px] md:text-[24px] leading-[0.95] tracking-[-0.02em]">
-            Super Simple
-            <br />
-            Marketing
-          </span>
-        </Link>
-        <div className="flex items-center gap-4 md:gap-9">
-          {[
-            ["#offers", "Offers"],
-            ["#about", "About"],
-            ["#contact", "Contact"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className="hidden md:inline text-ink hover:text-ssm-orange font-chunky! font-semibold text-[18px] transition-colors"
-            >
-              {label}
-            </Link>
-          ))}
-          <OrangeButton className="text-[15px]! md:text-[18px]! px-4! py-[10px]! md:px-6!">
-            Book a free call
-          </OrangeButton>
-        </div>
-      </div>
-    </nav>
-  );
-}
 
 /* ============================================================
    HERO
@@ -153,7 +73,7 @@ function Workshop() {
         <div className="bg-ssm-yellow rounded-[28px] px-6 py-7 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex-1">
             <p className="font-chunky! font-bold text-ink/75 text-[14px] md:text-[16px] uppercase tracking-[0.12em] mb-2">
-              Live workshop · Mon, Dec 21 · 6:30 PM · Gardena
+              Step 1, live · Mon, Dec 21 · 6:30 PM · Gardena
             </p>
             <h2 className="font-chunky! font-black text-ink text-[30px] md:text-[42px] leading-[1] tracking-[-0.025em] mb-3">
               Messaging That Makes Money
@@ -182,65 +102,20 @@ function Workshop() {
    OFFERS: front-door tune-ups as color-block cards
    ============================================================ */
 function Offers() {
-  const offers = [
-    {
-      heading: "Content in an Hour",
-      price: "$250",
-      body: "One hour on camera at The LAB in Gardena, with me asking the questions. You leave with 5 to 10 short videos, two longer ones, and the full recording.",
-      bg: "bg-ssm-orange",
-      img: "/images/v3/ed-studio.webp",
-      alt: "Ed at his desk with a camera light",
-      w: 480,
-      h: 640,
-      pos: "object-center",
-    },
-    {
-      heading: "Website Tune-Up",
-      price: "$149",
-      body: "An oil change and a detail for your website. I check it on a phone, fix what's stale (hours, photos, broken links, the first line people read) and send you a short list of what's next.",
-      bg: "bg-ssm-yellow",
-      img: "/images/v3/ed-mezzanine-casual-lean.webp",
-      alt: "Ed leaning on a mezzanine railing",
-      w: 1200,
-      h: 900,
-      pos: "object-center",
-    },
-    {
-      heading: "Social Tune-Up",
-      price: "$99",
-      body: "Same idea for Instagram, Facebook or LinkedIn. Your bio, photo, banner and link get freshened up, plus a pinned post that says what you do and three post ideas for this week.",
-      bg: "bg-ssm-sky",
-      img: "/images/v3/ed-meshworkshop.webp",
-      alt: "Ed taking a selfie with a workshop crowd",
-      w: 2048,
-      h: 1536,
-      pos: "object-left",
-    },
-    {
-      heading: "Google + Reviews",
-      price: "$99 setup, then $29/mo",
-      body: "Your Google listing tuned up, a review link and QR code your happy customers can use in 20 seconds, and one email a month showing where you rank.",
-      bg: "bg-white",
-      img: "/images/v3/ed-speaking.webp",
-      alt: "Ed teaching a room of small business owners",
-      w: 2048,
-      h: 1536,
-      pos: "object-center",
-    },
-  ];
+  const offers = OFFERS.filter((o) => o.homepage);
   return (
     <section id="offers" className="py-14 md:py-20 scroll-mt-24">
       <div className={wrap}>
         <div className="mb-10 md:mb-12 max-w-[760px]">
           <h2 className="font-chunky! font-black text-ink text-[36px] sm:text-[40px] md:text-[60px] leading-[0.98] tracking-[-0.03em] mb-3">
-            Start with a tune-up.
+            Step 2: put it to work.
           </h2>
           <p className="font-chunky text-ink/80 text-[19px] md:text-[22px] leading-[1.4]">
-            Small, fixed-price jobs. You see how I work, and I learn your
-            business.
+            Small, fixed-price tune-ups. Each one puts your message where
+            customers will see it.
           </p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 mb-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mb-10">
           {offers.map((o) => (
             <div
               key={o.heading}
@@ -267,9 +142,12 @@ function Offers() {
         </div>
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
           <OrangeButton>Book a tune-up on a quick call</OrangeButton>
-          <LeadButton className="bg-transparent! hover:bg-ink! text-ink! hover:text-ssm-cream! border-[3px] border-ink font-chunky! font-extrabold! text-[17px]! md:text-[20px]! px-7! py-[13px]! rounded-full!">
-            Free: see where you rank on Google
-          </LeadButton>
+          <Link
+            href="/services"
+            className="font-chunky! font-extrabold text-ink text-[18px] underline decoration-[3px] decoration-ssm-orange underline-offset-4 hover:text-ssm-orange"
+          >
+            See everything I do
+          </Link>
         </div>
       </div>
     </section>
@@ -285,15 +163,15 @@ function HowItWorks() {
       img: "/images/v3/step-1.png",
       w: 170,
       h: 148,
-      heading: "1. Book a free call",
-      desc: "15 minutes. Tell me what you've tried and where it's stuck. I'll ask a few questions. No pitch.",
+      heading: "1. Fix your message",
+      desc: "Say what you do in one line a customer gets right away. Start at my live workshop, or on a free 15-minute call.",
     },
     {
       img: "/images/v3/step-2.png",
       w: 168,
       h: 144,
-      heading: "2. Start with a tune-up",
-      desc: "One small fix, done this week.",
+      heading: "2. Put it to work",
+      desc: "One tune-up, done this week: your homepage, your socials, or an hour of video.",
     },
     {
       img: "/images/v3/step-3.png",
@@ -494,60 +372,65 @@ function CtaSection() {
 }
 
 /* ============================================================
-   FOOTER
+   STAKES
    ============================================================ */
-function Footer() {
-  const socials = [
-    { icon: "/images/social-fb.png", url: "https://www.facebook.com/supersimplemarketing.net", alt: "Facebook" },
-    { icon: "/images/social-yt.png", url: "https://www.youtube.com/@itsedoyama", alt: "YouTube" },
-    { icon: "/images/social-li.png", url: "https://www.linkedin.com/in/edoyama/", alt: "LinkedIn" },
-  ];
-  const links = [
-    ["#offers", "Offers"],
-    ["#about", "About"],
-    ["#contact", "Contact"],
-    ["/terms", "Terms of Service"],
-    ["/privacy", "Privacy Policy"],
+function Stakes() {
+  const costs = [
+    "People land on your website and can't tell what you do.",
+    "Your posts get likes from friends, not calls from customers.",
+    "You keep paying for fixes on a message that isn't working.",
   ];
   return (
-    <footer className="bg-ink text-ssm-cream">
-      <div className={`${wrap} py-12 md:py-14 grid md:grid-cols-[1.3fr_1fr] gap-10`}>
-        <div>
-          <div className="flex items-center gap-3 mb-4">
-            <Image src="/images/v3/logo-s.png" alt="" width={96} height={96} className="h-[48px] w-[48px]" />
-            <span className="font-chunky! font-black text-[22px] leading-[0.95] tracking-[-0.02em]">
-              Super Simple
-              <br />
-              Marketing
-            </span>
-          </div>
-          <p className="font-chunky text-[18px] md:text-[20px] text-ssm-cream/90 max-w-[460px]">
-            Local marketing coach in Gardena, California. Ed Oyama&apos;s
-            coaching and content work for small businesses, churches and
-            nonprofits.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          {links.map(([href, label]) => (
-            <Link key={href} href={href} className="font-chunky! font-semibold text-[18px] hover:text-ssm-yellow w-fit">
-              {label}
-            </Link>
-          ))}
+    <section className="pb-14 md:pb-20">
+      <div className={wrap}>
+        <div className="bg-ink text-ssm-cream rounded-[28px] px-6 py-9 md:px-12 md:py-12">
+          <h2 className="font-chunky! font-black text-[30px] md:text-[44px] leading-[1.02] tracking-[-0.025em] mb-7 max-w-[760px]">
+            If people can&apos;t tell what you do, they don&apos;t call.
+          </h2>
+          <ul className="grid md:grid-cols-3 gap-5 md:gap-8">
+            {costs.map((c) => (
+              <li key={c} className="flex gap-3 font-chunky text-[18px] md:text-[20px] leading-[1.4]">
+                <span className="text-ssm-orange font-black text-[22px] leading-[1.2]" aria-hidden="true">
+                  ✕
+                </span>
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div className={`${wrap} pb-8 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-white/10 pt-6`}>
-        <p className="text-white/50 text-[13px] font-chunky">
-          Copyright 2026 | Super Simple Marketing | All Rights Reserved
+    </section>
+  );
+}
+
+/* ============================================================
+   EXPLANATORY PARAGRAPH (the long version, also for search)
+   ============================================================ */
+function LongVersion() {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className={`${wrap} max-w-[860px]!`}>
+        <h2 className="font-chunky! font-black text-ink text-[28px] md:text-[36px] leading-[1.05] tracking-[-0.02em] mb-5">
+          Simple marketing for small businesses in Gardena and the South Bay
+        </h2>
+        <p className="font-chunky text-ink/85 text-[18px] md:text-[20px] leading-[1.6]">
+          At Super Simple Marketing, I help small business owners become the
+          business people in town recommend. To get there, customers need to
+          understand what you do in a few seconds. The problem is that most
+          small business marketing is scattered: a website, a few social
+          accounts and a Google listing that all say something different. That
+          leaves you feeling like you&apos;re working hard for nothing. I believe
+          marketing should be simple enough to actually get done. I&apos;ve run
+          my own small business for about five years, and I do this work every
+          month for a district of about 60 churches in Ohio, a Torrance
+          newsletter with over 300 readers, and a home dog groomer who reached
+          Google&apos;s top 3. Here&apos;s how it works: fix your message, put
+          it to work with one tune-up, then keep going if it fits. Book a free
+          15-minute call, or come to the live workshop first. Either way, you
+          can stop guessing at your marketing and start getting calls.
         </p>
-        <div className="flex items-center gap-3">
-          {socials.map((s) => (
-            <Link key={s.alt} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.alt}>
-              <Image src={s.icon} alt={s.alt} width={30} height={30} className="h-[30px] w-auto" />
-            </Link>
-          ))}
-        </div>
       </div>
-    </footer>
+    </section>
   );
 }
 
@@ -559,14 +442,15 @@ export default function Home() {
     <div className="ssm-v3 bg-ssm-cream text-ink">
       <Nav />
       <Hero />
+      <Stakes />
+      <HowItWorks />
       <Workshop />
       <Offers />
-      <HowItWorks />
       <AboutSection />
       <LogosBar />
       <CtaSection />
+      <LongVersion />
       <Footer />
-      <LeadDialog />
     </div>
   );
 }
