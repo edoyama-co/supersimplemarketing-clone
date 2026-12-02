@@ -113,6 +113,41 @@ function Hero() {
 }
 
 /* ============================================================
+   WORKSHOP (Dec 21)
+   ============================================================ */
+const WORKSHOP_URL = "https://edoyama.com/next10";
+
+function Workshop() {
+  return (
+    <section className="bg-orange">
+      <div className="max-w-[1170px] mx-auto px-6 py-8 md:py-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+        <div className="flex-1">
+          <p className="font-heading font-bold text-white/85 text-[13px] uppercase tracking-[2px] mb-2">
+            Live workshop · Mon, Dec 21 · 6:30 PM · Gardena
+          </p>
+          <h2 className="font-heading font-extrabold text-white text-[26px] md:text-[34px] leading-[1.15] mb-2">
+            Messaging That Makes Money
+          </h2>
+          <p className="font-body text-white text-[17px] md:text-[19px] leading-[1.5]">
+            You don&apos;t have a marketing problem. You have a messaging
+            problem. In 90 minutes at The LAB, you&apos;ll work out who your
+            best customers are and what to say to them. $97.
+          </p>
+        </div>
+        <Link
+          href={WORKSHOP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block self-start md:self-center bg-white hover:bg-cream text-navy font-heading font-bold text-[16px] md:text-[18px] px-6 py-4 rounded-[25px] transition-colors text-center"
+        >
+          Save my seat
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
    WORK RUNNING RIGHT NOW
    ============================================================ */
 function Work() {
@@ -497,6 +532,7 @@ export default function Home() {
     <>
       <Nav />
       <Hero />
+      <Workshop />
       <Work />
       <HowIWork />
       <Packages />
