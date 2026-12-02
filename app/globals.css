@@ -10,6 +10,14 @@
   --color-light-blue: #F1F9FF;
   --color-white: #ffffff;
   --color-gray-footer: #595959;
+  /* v3 look (Dec 2026): cream + orange + sunny yellow + sky, black ink */
+  --color-ssm-cream: #FBF2D6;
+  --color-ssm-orange: #F25C2E;
+  --color-ssm-orange-hover: #D94A1E;
+  --color-ssm-yellow: #FFC93C;
+  --color-ssm-sky: #99D8F6;
+  --color-ink: #111111;
+  --font-chunky: var(--font-figtree);
   --font-heading: var(--font-montserrat);
   --font-body: var(--font-lato);
 }
