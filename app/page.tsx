@@ -28,7 +28,7 @@ function Hero() {
             Marketing you&apos;ll actually get done.
           </h1>
           <p className="font-chunky! font-medium text-ink/85 text-[20px] md:text-[24px] leading-[1.35] mb-8 max-w-[560px]">
-            I help small business owners find the easiest next marketing move,
+            I help solo business owners find the easiest next marketing move,
             and I help them make it happen!
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -73,7 +73,7 @@ function Workshop() {
         <div className="bg-ssm-yellow rounded-[28px] px-6 py-7 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex-1">
             <p className="font-chunky! font-bold text-ink/75 text-[14px] md:text-[16px] uppercase tracking-[0.12em] mb-2">
-              Step 1, live · Mon, Dec 21 · 6:30 PM · Gardena
+              Live workshop · Mon, Dec 21 · 6:30 PM · Gardena
             </p>
             <h2 className="font-chunky! font-black text-ink text-[30px] md:text-[42px] leading-[1] tracking-[-0.025em] mb-3">
               Messaging That Makes Money
@@ -104,11 +104,11 @@ function Workshop() {
 function Offers() {
   const offers = OFFERS.filter((o) => o.homepage);
   return (
-    <section id="offers" className="py-14 md:py-20 scroll-mt-24">
+    <section id="offers" className="pb-14 md:pb-20 scroll-mt-24">
       <div className={wrap}>
         <div className="mb-10 md:mb-12 max-w-[760px]">
           <h2 className="font-chunky! font-black text-ink text-[36px] sm:text-[40px] md:text-[60px] leading-[0.98] tracking-[-0.03em] mb-3">
-            Step 2: put it to work.
+            Start with one tune-up.
           </h2>
           <p className="font-chunky text-ink/80 text-[19px] md:text-[22px] leading-[1.4]">
             Small, fixed-price tune-ups. Each one puts your message where
@@ -376,16 +376,16 @@ function CtaSection() {
    ============================================================ */
 function Stakes() {
   const costs = [
-    "People land on your website and can't tell what you do.",
-    "Your posts get likes from friends, not calls from customers.",
-    "You keep paying for fixes on a message that isn't working.",
+    "Your website, socials and Google listing all say something different.",
+    "You post when you remember, and it doesn't bring in calls.",
+    "You shouldn't need a marketing department to get customers.",
   ];
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
         <div className="bg-ink text-ssm-cream rounded-[28px] px-6 py-9 md:px-12 md:py-12">
           <h2 className="font-chunky! font-black text-[30px] md:text-[44px] leading-[1.02] tracking-[-0.025em] mb-7 max-w-[760px]">
-            If people can&apos;t tell what you do, they don&apos;t call.
+            You run the whole business. Marketing is the first thing to slip.
           </h2>
           <ul className="grid md:grid-cols-3 gap-5 md:gap-8">
             {costs.map((c) => (
@@ -414,14 +414,14 @@ function LongVersion() {
           Simple marketing for small businesses in Gardena and the South Bay
         </h2>
         <p className="font-chunky text-ink/85 text-[18px] md:text-[20px] leading-[1.6]">
-          At Super Simple Marketing, I help small business owners become the
+          At Super Simple Marketing, I help solo business owners become the
           business people in town recommend. To get there, customers need to
           understand what you do in a few seconds. The problem is that most
           small business marketing is scattered: a website, a few social
           accounts and a Google listing that all say something different. That
           leaves you feeling like you&apos;re working hard for nothing. I believe
           marketing should be simple enough to actually get done. I&apos;ve run
-          my own small business for about five years, and I do this work every
+          my own business solo for about five years, and I do this work every
           month for a district of about 60 churches in Ohio, a Torrance
           newsletter with over 300 readers, and a home dog groomer who reached
           Google&apos;s top 3. Here&apos;s how it works: fix your message, put
@@ -443,11 +443,11 @@ export default function Home() {
       <Nav />
       <Hero />
       <Stakes />
-      <HowItWorks />
-      <Workshop />
       <Offers />
       <AboutSection />
       <LogosBar />
+      <HowItWorks />
+      <Workshop />
       <CtaSection />
       <LongVersion />
       <Footer />
