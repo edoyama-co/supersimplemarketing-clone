@@ -29,7 +29,7 @@ function CallButton({
 function Nav() {
   const links = [
     { href: "#work", label: "Work" },
-    { href: "#packages", label: "Ways to work together" },
+    { href: "#packages", label: "Offers" },
     { href: "#about", label: "About" },
   ];
   return (
@@ -164,7 +164,7 @@ function Work() {
     },
     {
       tag: "Video",
-      title: "One-hour shoots for local pros",
+      title: "Content in an hour, for local pros",
       body: "An hour on camera with me asking the questions turns into 5 to 10 short videos and two longer ones for YouTube and their site.",
     },
     {
@@ -258,40 +258,58 @@ function HowIWork() {
    PACKAGES
    ============================================================ */
 function Packages() {
-  const packages = [
+  const doors = [
     {
-      name: "Marketing coaching",
-      price: "Priced on the call",
-      body: "A regular call to decide what's next and keep it moving. For owners who want to do the work themselves, with someone in their corner.",
-      cta: "call" as const,
-    },
-    {
-      name: "Video shoot",
+      name: "Content in an Hour",
       price: "$250",
-      body: "About an hour on camera at The LAB in Gardena. You get 5 to 10 shorts, two longer videos, and the full recording.",
+      body: "One hour on camera at The LAB in Gardena, with me asking the questions. You leave with 5 to 10 short videos, two longer ones, and the full recording.",
       cta: "call" as const,
     },
     {
-      name: "Newsletter + posting",
-      price: "Priced on the call",
-      body: "I set up and run a simple newsletter or posting rhythm for you, the same way I run What's New Torrance.",
+      name: "Website Tune-Up",
+      price: "$149",
+      body: "An oil change and a detail for your website. I check it on a phone, fix what's stale (hours, photos, broken links, the first line people read) and send you a short list of what's next.",
       cta: "call" as const,
     },
     {
-      name: "Google + reviews",
+      name: "Social Tune-Up",
+      price: "$99",
+      body: "Same idea for Instagram, Facebook or LinkedIn. Your bio, photo, banner and link get freshened up, plus a pinned post that says what you do and three post ideas for this week.",
+      cta: "call" as const,
+    },
+    {
+      name: "Google + Reviews",
       price: "$99 setup, then $29/mo",
       body: "Your Google listing tuned up, a review link and QR code, and one email a month showing where you rank.",
       cta: "rank" as const,
     },
   ];
+  const deeper = [
+    {
+      name: "Content, every week",
+      body: "I make and post your videos, newsletter or social posts on a steady rhythm, the way I run What's New Torrance.",
+    },
+    {
+      name: "Website + Google care",
+      body: "I keep your site, Google listing and reviews fresh every month, so you never need another tune-up.",
+    },
+    {
+      name: "Marketing coaching",
+      body: "A regular call to decide what's next and keep it moving, for owners who'd rather do the work themselves.",
+    },
+  ];
   return (
     <section id="packages" className="py-[70px] md:py-[100px] scroll-mt-20">
       <div className="max-w-[1170px] mx-auto px-6">
-        <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-navy leading-[1.2] mb-10">
-          Ways to work together
+        <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-navy leading-[1.2] mb-3">
+          Start with a tune-up
         </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.map((p) => (
+        <p className="font-body text-[19px] md:text-[21px] text-navy mb-10 max-w-[760px]">
+          Small jobs at fixed prices. Pick one, see how we work together, and
+          go from there.
+        </p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+          {doors.map((p) => (
             <div
               key={p.name}
               className="rounded-[14px] bg-white p-6 flex flex-col"
@@ -300,7 +318,7 @@ function Packages() {
               <h3 className="font-heading font-bold text-[21px] text-navy mb-1">
                 {p.name}
               </h3>
-              <p className="font-heading font-bold text-orange text-[16px] mb-4">
+              <p className="font-heading font-bold text-orange text-[18px] mb-4">
                 {p.price}
               </p>
               <p className="font-body text-[16px] md:text-[17px] text-navy leading-[1.55] mb-6 flex-1">
@@ -317,11 +335,32 @@ function Packages() {
                   rel="noopener noreferrer"
                   className="font-heading font-bold text-[15px] text-green hover:text-green-hover underline"
                 >
-                  Talk it through on a call
+                  Book it on a quick call
                 </Link>
               )}
             </div>
           ))}
+        </div>
+
+        <div className="rounded-[14px] bg-light-blue p-7 md:p-10">
+          <h3 className="font-heading font-bold text-[24px] md:text-[30px] text-navy leading-[1.2] mb-2">
+            Ongoing work, for a few clients at a time
+          </h3>
+          <p className="font-body text-[17px] md:text-[19px] text-navy mb-8">
+            I only take on a handful of ongoing clients, so most start with a tune-up first. If it&apos;s a good fit for both of us, we talk about what&apos;s next.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+            {deeper.map((d) => (
+              <div key={d.name}>
+                <h4 className="font-heading font-bold text-[19px] text-navy mb-2">
+                  {d.name}
+                </h4>
+                <p className="font-body text-[16px] md:text-[17px] text-navy leading-[1.55]">
+                  {d.body}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -493,7 +532,7 @@ function Footer() {
           <div className="flex gap-12 font-body text-[17px]">
             <div className="flex flex-col gap-1">
               <Link href="#work" className="text-black hover:underline">Work</Link>
-              <Link href="#packages" className="text-black hover:underline">Packages</Link>
+              <Link href="#packages" className="text-black hover:underline">Offers</Link>
               <Link href="#about" className="text-black hover:underline">About</Link>
             </div>
             <div className="flex flex-col gap-1">
