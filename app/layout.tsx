@@ -15,14 +15,14 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Super Simple Marketing | Get Calls From Google",
+  title: "Super Simple Marketing | Marketing Coach + Content, Gardena CA",
   description:
-    "Local SEO made simple. Google is the #1 website in the world, and we make sure it sends customers to you. Reviews, Google Business Profile, and monthly proof it's working.",
+    "Ed Oyama helps small businesses, churches and nonprofits pick their next marketing move and get it done: video shoots, newsletters, Google listings and reviews. Gardena, California.",
   authors: [{ name: "Ed Oyama" }],
   openGraph: {
-    title: "Super Simple Marketing | Get Calls From Google",
+    title: "Super Simple Marketing | Marketing Coach + Content, Gardena CA",
     description:
-      "Local SEO made simple. Google is the #1 website in the world, and we make sure it sends customers to you. Reviews, Google Business Profile, and monthly proof it's working.",
+      "Ed Oyama helps small businesses, churches and nonprofits pick their next marketing move and get it done: video shoots, newsletters, Google listings and reviews. Gardena, California.",
     type: "website",
     images: ["/images/ed-headshot.jpeg"],
   },

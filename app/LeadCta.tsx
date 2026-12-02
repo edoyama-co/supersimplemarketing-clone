@@ -76,7 +76,7 @@ export function LeadForm({
           Got it!
         </h3>
         <p className="font-body text-[17px] text-navy leading-[1.5] mb-6">
-          Your map is on the way. We usually send it within one business day.
+          Your map is on the way. I usually send it within one business day.
           Keep an eye out for an email from ed@edodesign.co.
         </p>
         {onDone && (
@@ -132,7 +132,7 @@ export function LeadForm({
                   name="email"
                   type="email"
                   required
-                  placeholder="Where we send your map"
+                  placeholder="Where I send your map"
                   className={inputClass}
                 />
               </div>
@@ -166,12 +166,12 @@ export function LeadForm({
                   role="alert"
                   className="mb-4 rounded-[5px] border border-red bg-[#fff5f5] px-3 py-2 font-body text-[14px] text-red leading-[1.4] text-left"
                 >
-                  Sorry, that didn&apos;t send. Please try again, or email us
+                  Sorry, that didn&apos;t send. Please try again, or email me
                   directly at{" "}
                   <a href={FALLBACK_MAILTO} className="underline">
                     ed@edodesign.co
                   </a>
-                  . We do want to hear from you.
+                  . I do want to hear from you.
                 </p>
               )}
 
@@ -183,7 +183,7 @@ export function LeadForm({
                 {status === "sending" ? "Sending..." : "Send me my map"}
               </button>
               <p className="mt-3 text-center font-body text-[12px] text-[#8a959b]">
-                No spam, no obligation. We look, we send it, that&apos;s it.
+                No spam, no obligation. I look, I send it, that&apos;s it.
               </p>
     </form>
   );
@@ -214,7 +214,7 @@ export function LeadDialog() {
           See where you rank on Google
         </h3>
         <p className="font-body text-[15px] text-navy leading-[1.4] mb-5">
-          Tell us where to look and where to send it. Free, no call, no
+          Tell me where to look and where to send it. Free, no call, no
           strings.
         </p>
         <LeadForm source="homepage" onDone={close} />

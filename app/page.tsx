@@ -4,12 +4,34 @@ import { LeadButton, LeadDialog } from "./LeadCta";
 
 const BOOKING_URL = "https://tidycal.com/edoyama/quick-connect";
 
-const GreenButton = LeadButton;
+function CallButton({
+  children = "Book a free 15-minute call",
+  className = "",
+}: {
+  children?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-block bg-green hover:bg-green-hover text-white font-heading font-bold text-[16px] md:text-[19px] px-6 py-4 rounded-[25px] transition-colors text-center ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}
 
 /* ============================================================
    NAV
    ============================================================ */
 function Nav() {
+  const links = [
+    { href: "#work", label: "Work" },
+    { href: "#packages", label: "Ways to work together" },
+    { href: "#about", label: "About" },
+  ];
   return (
     <nav
       className="bg-white sticky top-0 z-50"
@@ -21,28 +43,24 @@ function Nav() {
             src="/images/logo.png"
             alt="Super Simple Marketing"
             width={200}
-            height={100}
-            className="h-[60px] md:h-[100px] w-auto"
+            height={56}
+            className="h-[44px] md:h-[60px] w-auto"
             priority
           />
         </Link>
-
         <div className="flex items-center gap-4 md:gap-8">
-          <Link
-            href="#about"
-            className="hidden md:inline text-navy hover:text-green font-heading font-bold text-[16px] transition-colors"
-          >
-            About
-          </Link>
-          <Link
-            href="#contact"
-            className="hidden md:inline text-navy hover:text-green font-heading font-bold text-[16px] transition-colors"
-          >
-            Contact
-          </Link>
-          <GreenButton className="text-[15px]!">
-            See where you rank on Google
-          </GreenButton>
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="hidden md:inline text-navy hover:text-green font-heading font-bold text-[16px] transition-colors"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <CallButton className="text-[14px]! md:text-[16px]! px-4! py-3!">
+            Book a call
+          </CallButton>
         </div>
       </div>
     </nav>
@@ -54,209 +72,40 @@ function Nav() {
    ============================================================ */
 function Hero() {
   return (
-    <section
-      className="relative bg-white py-5 md:py-[60px]"
-      style={{
-        backgroundImage: "url(/images/bg-hero.jpeg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div className="max-w-[1170px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center gap-8">
-          {/* Left content */}
-          <div className="md:w-[54.4%] order-2 md:order-1">
-            {/* Mobile image */}
-            <div className="md:hidden mb-6">
-              <Image
-                src="/images/ed-headshot.jpeg"
-                alt="Ed Oyama"
-                width={500}
-                height={500}
-                className="rounded-lg w-full max-w-[450px] mx-auto"
-                style={{ boxShadow: "2px 2px 9px 0 #707070" }}
-              />
-            </div>
-
-            <h1
-              className="font-heading font-bold text-[33px] md:text-[55px] text-white leading-[1.3] mb-4"
-              style={{ textShadow: "2px 2px 2px #787878" }}
-            >
-              Get Calls From Google.
-            </h1>
-            <h2 className="font-body font-bold text-[25px] md:text-[30px] text-navy leading-[1.3] mb-6">
-              Google is the #1 website in the world. We make sure it sends
-              customers to you, not your competition.
-            </h2>
-            <GreenButton>See where you rank on Google</GreenButton>
-          </div>
-
-          {/* Right image (desktop) */}
-          <div className="hidden md:block md:w-[45.6%] order-1 md:order-2">
-            <Image
-              src="/images/ed-headshot.jpeg"
-              alt="Ed Oyama"
-              width={500}
-              height={500}
-              className="rounded-lg w-full"
-              style={{ boxShadow: "2px 2px 9px 0 #707070" }}
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================================================
-   SERVICE PILLS
-   ============================================================ */
-function ServicePills() {
-  const pills = [
-    "LOCAL SEO",
-    "REVIEW MAGNETS",
-    "GOOGLE BUSINESS PROFILE",
-  ];
-
-  return (
-    <section className="-mt-[50px] relative z-10">
-      <div className="max-w-[1170px] mx-auto px-6">
-        <div
-          className="bg-white rounded-[10px] flex flex-col md:flex-row"
-          style={{ boxShadow: "2px 2px 2px 0 #707070" }}
-        >
-          {pills.map((pill) => (
-            <div
-              key={pill}
-              className="flex-1 py-5 px-4 text-center font-heading font-bold text-[17px] text-navy"
-            >
-              {pill}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================================================
-   PROBLEM SECTION
-   ============================================================ */
-function ProblemSection() {
-  const problems = [
-    {
-      title: "Missed calls:",
-      desc: "People search for what you do every single day, and they call whoever Google shows them first.",
-    },
-    {
-      title: "A stale listing:",
-      desc: "Few reviews, old photos, no activity. Google quietly stops showing you.",
-    },
-    {
-      title: "Hidden losses:",
-      desc: "Worst of all, you never see the customers you never got.",
-    },
-  ];
-
-  return (
-    <section className="py-10 md:pt-[40px] pb-[80px]">
-      <div className="max-w-[1170px] mx-auto px-6">
-        {/* Heading */}
-        <div className="text-center mb-8">
-          <h2 className="font-heading font-bold text-[40px] md:text-[53px] text-black leading-[1.2] mb-4">
-            Is Your Business{" "}
-            <em className="text-red not-italic">Invisible on Google?</em>
-          </h2>
-          <p className="font-body text-[25px] md:text-[41px] text-navy leading-[1.1]">
-            <strong>
-              No one googles &ldquo;plumber near me&rdquo; for fun.
-              <br />
-              <em className="text-navy">Those are customers ready to book.</em>
-            </strong>
+    <section className="bg-light-blue py-10 md:py-[80px]">
+      <div className="max-w-[1170px] mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
+        <div className="md:w-[58%]">
+          <p className="font-heading font-bold text-orange text-[13px] md:text-[15px] uppercase tracking-[2px] mb-4">
+            Marketing coach + content · Gardena, CA
           </p>
-        </div>
-
-        {/* Bullet points */}
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
-          {problems.map((p) => (
-            <div key={p.title} className="flex items-start gap-3 px-5 py-5">
-              <span className="text-red text-[20px] mt-1 shrink-0">&#10004;</span>
-              <p className="font-body text-[23px] md:text-[25px] text-navy leading-[1.2]">
-                <strong>{p.title}</strong> {p.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center">
-          <GreenButton>See where you rank on Google</GreenButton>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================================================
-   SOLUTIONS SECTION
-   ============================================================ */
-function SolutionsSection() {
-  const solutions = [
-    {
-      heading: "Reviews on Autopilot",
-      body: "Your own review link and QR code make leaving a review a 20 second favor for your happy customers. Fresh reviews are the single biggest signal Google looks for, and your customers already want to give them.",
-    },
-    {
-      heading: "A Listing That Works",
-      body: "We tune up your Google Business Profile: the right categories, current photos, a fresh post every month, and a reply to every review within a day. Google rewards businesses that look alive, because most don't.",
-    },
-    {
-      heading: "Proof Every Month",
-      body: "Once a month you get one simple email: a map of where you rank across your city, the reviews that came in, and the calls and clicks your listing produced. You see it working, or we see what to fix.",
-    },
-  ];
-
-  return (
-    <section
-      className="relative py-[80px] md:py-[140px]"
-      style={{
-        backgroundImage: "url(/images/bg-solutions.jpeg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: "rgba(255,255,255,0.9)" }}
-      />
-      <div className="relative max-w-[1170px] mx-auto px-6">
-        {/* Big heading */}
-        <div className="text-center mb-12 rounded-t-[20px]">
-          <h2 className="font-heading text-[25px] md:text-[48px] text-black leading-[1.2] mb-2">
-            <strong>If You&apos;re Not Getting Calls From Google,</strong>
-            <br />
-            <strong>It Can Be a Quick and Easy Fix.</strong>
-          </h2>
-          <p className="font-heading font-bold text-red text-[25px] md:text-[48px]">
-            <em>Here&apos;s What We Do.</em>
+          <h1 className="font-heading font-extrabold text-[38px] md:text-[58px] text-navy leading-[1.1] mb-6">
+            Marketing you&apos;ll actually get done.
+          </h1>
+          <p className="font-body text-[19px] md:text-[23px] text-navy leading-[1.45] mb-8">
+            I&apos;m Ed Oyama. I help small businesses, churches and
+            nonprofits figure out their next marketing move, then I help make
+            it happen: the video, the newsletter, the Google listing, the page.
           </p>
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <CallButton />
+            <Link
+              href="#work"
+              className="font-heading font-bold text-[16px] text-navy hover:text-green underline"
+            >
+              See what I&apos;m working on
+            </Link>
+          </div>
         </div>
-
-        {/* Three columns */}
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {solutions.map((s) => (
-            <div key={s.heading} className="px-5">
-              <h3 className="font-heading font-bold text-[25px] text-navy leading-[1.3] text-center mb-4">
-                {s.heading}
-              </h3>
-              <p className="font-body text-[16px] md:text-[20px] text-navy leading-[1.5]">
-                {s.body}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center rounded-b-[25px] pb-[40px]">
-          <GreenButton>See where you rank on Google</GreenButton>
+        <div className="md:w-[42%] w-full max-w-[420px]">
+          <Image
+            src="/images/ed-headshot.jpeg"
+            alt="Ed Oyama"
+            width={500}
+            height={500}
+            className="rounded-[14px] w-full"
+            style={{ boxShadow: "0 10px 30px rgba(21,39,65,0.18)" }}
+            priority
+          />
         </div>
       </div>
     </section>
@@ -264,91 +113,57 @@ function SolutionsSection() {
 }
 
 /* ============================================================
-   ABOUT / CASE STUDY SECTION
+   WORK RUNNING RIGHT NOW
    ============================================================ */
-function AboutSection() {
-  return (
-    <section id="about" className="py-[80px] md:py-[80px]">
-      <div className="max-w-[1170px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center gap-10">
-          {/* Left: Ed photo + title */}
-          <div className="md:w-1/2 text-center">
-            <Image
-              src="/images/ed-speaking.jpeg"
-              alt="Ed Oyama speaking"
-              width={500}
-              height={500}
-              className="rounded-lg mx-auto mb-4"
-              style={{ boxShadow: "2px 2px 2px 0 #707070" }}
-            />
-            <p className="font-body text-[20px] md:text-[24px] text-navy font-medium">
-              <strong>Ed Oyama,</strong>
-            </p>
-            <p className="font-body text-[20px] md:text-[24px] text-navy font-medium italic">
-              Marketing Consultant and Keynote Speaker
-            </p>
-            <p className="font-body text-[20px] md:text-[24px] text-navy font-medium italic">
-              Gardena, California
-            </p>
-          </div>
-
-          {/* Right: case study */}
-          <div className="md:w-1/2">
-            <h2 className="font-heading text-[28px] md:text-[45px] text-black leading-[1.2] mb-6">
-              <strong>Does it actually work?</strong>
-            </h2>
-            <p className="font-body text-[20px] md:text-[24px] text-navy leading-[1.3] font-medium mb-6">
-              <strong>We did this for a home dog groomer</strong>{" "}
-              in Rancho Santa Margarita. She went to the top 3 on Google in under two
-              months. Months later, with zero extra effort on her part,
-              she&apos;s still there, and the calls still come.
-            </p>
-            <p className="font-body text-[20px] md:text-[24px] text-navy leading-[1.3] font-medium mb-6">
-              I run a small business too. I ignored this stuff for years because
-              it sounded like a whole project. It isn&apos;t. It&apos;s a
-              handful of things done right, and then kept right.
-            </p>
-            <div className="mt-8">
-              <GreenButton>See where you rank on Google</GreenButton>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================================================
-   LOGOS BAR (Desktop only)
-   ============================================================ */
-function LogosBar() {
-  const clients = [
-    { src: "/images/client-1.png", alt: "Client logo" },
-    { src: "/images/client-2.jpeg", alt: "Client logo" },
-    { src: "/images/client-3.png", alt: "Client logo" },
-    { src: "/images/client-4.png", alt: "Client logo" },
-    { src: "/images/client-5.jpeg", alt: "Client logo" },
+function Work() {
+  const items = [
+    {
+      tag: "Newsletter",
+      title: "What's New Torrance",
+      body: "A Torrance-only newsletter I started this fall. Over 300 readers so far, plus a Santa Float map so families can find the sleigh on their street.",
+    },
+    {
+      tag: "Churches",
+      title: "A district of about 60 churches in Ohio",
+      body: "Websites, Google listings and video, so a newcomer can see what Sunday looks like before they ever walk in.",
+    },
+    {
+      tag: "Video",
+      title: "One-hour shoots for local pros",
+      body: "An hour on camera with me asking the questions turns into 5 to 10 short videos and two longer ones for YouTube and their site.",
+    },
+    {
+      tag: "Google",
+      title: "A home dog groomer, top 3",
+      body: "She went to the top 3 on Google in Rancho Santa Margarita in under two months. Months later she's still there, and the calls still come.",
+    },
   ];
-
   return (
-    <section className="hidden md:block bg-cream py-5">
+    <section id="work" className="py-[70px] md:py-[100px] scroll-mt-20">
       <div className="max-w-[1170px] mx-auto px-6">
-        <p className="font-heading font-bold text-[23px] text-navy text-center mb-6">
-          A FEW OF THE BUSINESSES AND ORGANIZATIONS WE&apos;VE WORKED WITH:
+        <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-navy leading-[1.2] mb-3">
+          Work running right now
+        </h2>
+        <p className="font-body text-[19px] md:text-[21px] text-navy mb-10 max-w-[720px]">
+          Everything I offer is something I&apos;m already doing, for real
+          people, this month.
         </p>
-        <div
-          className="bg-white rounded-[20px] flex flex-wrap items-center justify-center gap-8 px-6 py-4"
-          style={{ boxShadow: "2px 2px 2px 0 #707070" }}
-        >
-          {clients.map((c, i) => (
-            <Image
-              key={i}
-              src={c.src}
-              alt={c.alt}
-              width={150}
-              height={125}
-              className="h-[80px] md:h-[100px] w-auto object-contain"
-            />
+        <div className="grid sm:grid-cols-2 gap-6">
+          {items.map((it) => (
+            <div
+              key={it.title}
+              className="rounded-[14px] border border-[#e3e8ee] p-7 bg-white"
+            >
+              <p className="font-heading font-bold text-green text-[13px] uppercase tracking-[2px] mb-2">
+                {it.tag}
+              </p>
+              <h3 className="font-heading font-bold text-[22px] md:text-[24px] text-navy leading-[1.25] mb-3">
+                {it.title}
+              </h3>
+              <p className="font-body text-[17px] md:text-[18px] text-navy leading-[1.55]">
+                {it.body}
+              </p>
+            </div>
           ))}
         </div>
       </div>
@@ -357,125 +172,121 @@ function LogosBar() {
 }
 
 /* ============================================================
-   HOW IT WORKS
+   HOW I WORK
    ============================================================ */
-function HowItWorks() {
+function HowIWork() {
   const steps = [
     {
-      step: "Step 1.",
-      heading: "See Where You Rank",
-      desc: "Send us your business name. We'll send back a simple map of where you show up on Google across your city, free. No call required, no strings.",
+      n: "1",
+      heading: "A free 15-minute call",
+      desc: "Tell me what you've tried and where it's stuck. I'll ask a few questions. No pitch.",
     },
     {
-      step: "Step 2.",
-      heading: "We Fix Your Google",
-      desc: "Listing tuned up, review link and QR code set up. You approve it. That's your whole job.",
+      n: "2",
+      heading: "Pick one thing",
+      desc: "We choose the move that matters most right now and set the rest aside for later.",
     },
     {
-      step: "Step 3.",
-      heading: "The Calls Come",
-      desc: "Your happy customers do the rest, one 20 second review at a time. Every month you get one email showing where you rank and what came in.",
+      n: "3",
+      heading: "Do it, with you or for you",
+      desc: "Sometimes I coach you through it. Sometimes I just make the thing. Either way, you own it.",
     },
   ];
-
   return (
-    <section
-      className="relative py-[80px] md:py-[140px]"
-      style={{
-        backgroundImage: "url(/images/bg-hero.jpeg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: "rgba(255,255,255,0.9)" }}
-      />
-      <div className="relative max-w-[1170px] mx-auto px-6">
-        <div className="text-center mb-8 rounded-t-[25px]">
-          <h2 className="font-heading text-[32px] md:text-[48px] text-black leading-[1.2] mb-2">
-            <strong>How does it work?</strong>
-          </h2>
-          <p className="font-body text-[23px] text-navy">
-            Three simple steps, and only one of them involves you.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
+    <section className="bg-navy py-[70px] md:py-[100px]">
+      <div className="max-w-[1170px] mx-auto px-6">
+        <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-white leading-[1.2] mb-10">
+          Strategy first. Then I help you do it.
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8 mb-10">
           {steps.map((s) => (
-            <div key={s.step} className="px-5">
-              <p className="font-body text-orange text-[12px] md:text-[18px] uppercase tracking-[2px] text-center mb-1">
-                <strong>{s.step}</strong>
+            <div key={s.n}>
+              <p className="font-heading font-extrabold text-green text-[44px] leading-none mb-3">
+                {s.n}
               </p>
-              <h3 className="font-heading font-bold text-[25px] md:text-[25px] text-navy text-center leading-[1.3] mb-4">
+              <h3 className="font-heading font-bold text-[22px] text-white mb-2">
                 {s.heading}
               </h3>
-              <p className="font-body text-[16px] md:text-[20px] text-navy leading-[1.5]">
+              <p className="font-body text-[17px] md:text-[18px] text-[#d6dde6] leading-[1.55]">
                 {s.desc}
               </p>
             </div>
           ))}
         </div>
-
-        <div className="text-center rounded-b-[25px] pb-[40px]">
-          <GreenButton>See where you rank on Google</GreenButton>
-        </div>
+        <CallButton />
       </div>
     </section>
   );
 }
 
 /* ============================================================
-   CTA SECTION
+   PACKAGES
    ============================================================ */
-function CtaSection() {
+function Packages() {
+  const packages = [
+    {
+      name: "Marketing coaching",
+      price: "Priced on the call",
+      body: "A regular call to decide what's next and keep it moving. For owners who want to do the work themselves, with someone in their corner.",
+      cta: "call" as const,
+    },
+    {
+      name: "Video shoot",
+      price: "$250",
+      body: "About an hour on camera at The LAB in Gardena. You get 5 to 10 shorts, two longer videos, and the full recording.",
+      cta: "call" as const,
+    },
+    {
+      name: "Newsletter + posting",
+      price: "Priced on the call",
+      body: "I set up and run a simple newsletter or posting rhythm for you, the same way I run What's New Torrance.",
+      cta: "call" as const,
+    },
+    {
+      name: "Google + reviews",
+      price: "$99 setup, then $29/mo",
+      body: "Your Google listing tuned up, a review link and QR code, and one email a month showing where you rank.",
+      cta: "rank" as const,
+    },
+  ];
   return (
-    <section id="contact" className="py-[60px] md:pt-[100px] pb-[40px]">
+    <section id="packages" className="py-[70px] md:py-[100px] scroll-mt-20">
       <div className="max-w-[1170px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center gap-10">
-          {/* Left: image */}
-          <div className="md:w-1/2">
-            <Image
-              src="/images/ed-cta.jpeg"
-              alt="Ed Oyama"
-              width={600}
-              height={600}
-              className="rounded-lg w-full"
-              style={{ boxShadow: "2px 2px 2px 0 #707070" }}
-            />
-          </div>
-
-          {/* Right: copy */}
-          <div className="md:w-1/2">
-            <h2 className="font-heading text-[32px] md:text-[38px] text-black leading-[1.2] mb-6">
-              <strong>
-                Stop Losing Customers You Never Knew You Had.
-              </strong>
-            </h2>
-            <p className="font-body text-[18px] md:text-[21px] text-navy leading-[1.5] mb-4">
-              Simple, honest pricing: $99 to set everything up, then $29 a
-              month to keep your reviews coming, your listing fresh, and your
-              monthly proof email landing. The cheapest comparable tool out
-              there is $75 a month, and it doesn&apos;t come with a human.
-            </p>
-            <p className="font-body text-[18px] md:text-[21px] text-navy leading-[1.5] mb-8">
-              Start with a free look at where you rank. If it shows
-              you&apos;re already winning Google, we&apos;ll tell you that and
-              shake your hand. If it doesn&apos;t, you&apos;ll know exactly
-              what it&apos;s costing you.
-            </p>
-            <div className="text-center md:text-left flex flex-col md:flex-row items-center gap-4">
-              <GreenButton>See where you rank on Google</GreenButton>
-              <Link
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-heading font-bold text-[16px] text-navy hover:text-green underline transition-colors"
-              >
-                or book a quick 15 minute call
-              </Link>
+        <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-navy leading-[1.2] mb-10">
+          Ways to work together
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {packages.map((p) => (
+            <div
+              key={p.name}
+              className="rounded-[14px] bg-white p-6 flex flex-col"
+              style={{ boxShadow: "0 4px 18px rgba(21,39,65,0.10)" }}
+            >
+              <h3 className="font-heading font-bold text-[21px] text-navy mb-1">
+                {p.name}
+              </h3>
+              <p className="font-heading font-bold text-orange text-[16px] mb-4">
+                {p.price}
+              </p>
+              <p className="font-body text-[16px] md:text-[17px] text-navy leading-[1.55] mb-6 flex-1">
+                {p.body}
+              </p>
+              {p.cta === "rank" ? (
+                <LeadButton className="text-[15px]! md:text-[15px]! py-3!">
+                  Free: see where you rank
+                </LeadButton>
+              ) : (
+                <Link
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-heading font-bold text-[15px] text-green hover:text-green-hover underline"
+                >
+                  Talk it through on a call
+                </Link>
+              )}
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -483,56 +294,85 @@ function CtaSection() {
 }
 
 /* ============================================================
-   FOOTER LINKS
+   CHURCHES + NONPROFITS
    ============================================================ */
-function FooterLinks() {
+function Churches() {
   return (
-    <section className="bg-cream py-5">
+    <section className="bg-cream py-[60px] md:py-[80px]">
+      <div className="max-w-[860px] mx-auto px-6 text-center">
+        <h2 className="font-heading font-bold text-[30px] md:text-[40px] text-navy leading-[1.2] mb-5">
+          Churches and nonprofits
+        </h2>
+        <p className="font-body text-[19px] md:text-[21px] text-navy leading-[1.55] mb-4">
+          I&apos;ll tell you what the work normally costs. Then you pay what
+          you want. If I have room, I&apos;ll take the job.
+        </p>
+        <p className="font-body text-[19px] md:text-[21px] text-navy leading-[1.55] mb-8">
+          Someone coming back to church after years away will google you first.
+          I help make sure what they find feels like a welcome.
+        </p>
+        <CallButton>Book a call for your church</CallButton>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+function About() {
+  const logos = [
+    { src: "/images/client-1.png", alt: "Kiwanis International" },
+    { src: "/images/client-2.jpeg", alt: "Palos Verdes Peninsula Chamber of Commerce" },
+    { src: "/images/client-3.png", alt: "Bravecore" },
+    { src: "/images/client-4.png", alt: "Asian Business Association Inland Empire" },
+    { src: "/images/client-5.jpeg", alt: "Palos Verdes Peninsula Association of Realtors" },
+  ];
+  return (
+    <section id="about" className="py-[70px] md:py-[100px] scroll-mt-20">
       <div className="max-w-[1170px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-start gap-8">
-          {/* Logo + blurb */}
-          <div className="md:w-[35%]">
+        <div className="flex flex-col md:flex-row items-center gap-10 mb-14">
+          <div className="md:w-1/2">
             <Image
-              src="/images/logo.png"
-              alt="Super Simple Marketing"
-              width={200}
-              height={100}
-              className="mb-4"
+              src="/images/ed-speaking.jpeg"
+              alt="Ed teaching a marketing workshop"
+              width={600}
+              height={450}
+              className="rounded-[14px] w-full"
+              style={{ boxShadow: "0 10px 30px rgba(21,39,65,0.15)" }}
             />
-            <p className="font-body text-[14px] text-navy font-medium leading-[1.3]">
-              Super Simple Marketing helps local businesses get found on
-              Google, the #1 website in the world, so the customers already
-              searching for them become the customers who call.
+          </div>
+          <div className="md:w-1/2">
+            <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-navy leading-[1.2] mb-5">
+              Hi, I&apos;m Ed.
+            </h2>
+            <p className="font-body text-[18px] md:text-[20px] text-navy leading-[1.55] mb-4">
+              I&apos;ve run my own small business out of Gardena for about five
+              years. Before that I lived eleven years in Kyrgyzstan and China,
+              where I learned marketing the hard way: no budget, a new
+              language, and a town that had never heard of us.
+            </p>
+            <p className="font-body text-[18px] md:text-[20px] text-navy leading-[1.55]">
+              I keep things simple because simple is what gets done. I&apos;d
+              rather help you ship one good thing this month than hand you a
+              plan you&apos;ll never open.
             </p>
           </div>
-
-          {/* Nav links */}
-          <div className="md:w-[31%] pl-0 md:pl-10">
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              <Link href="#about" className="text-black hover:underline">
-                About
-              </Link>
-            </p>
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              <Link href="#contact" className="text-black hover:underline">
-                Contact
-              </Link>
-            </p>
-          </div>
-
-          {/* Legal links */}
-          <div className="md:w-[33%] pl-0 md:pl-10">
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              <Link href="/terms" className="text-black hover:underline">
-                Terms of Service
-              </Link>
-            </p>
-            <p className="font-body text-[20px] text-navy leading-[1.5]">
-              <Link href="/privacy" className="text-black hover:underline">
-                Privacy Policy
-              </Link>
-            </p>
-          </div>
+        </div>
+        <p className="font-heading font-bold text-[15px] text-navy uppercase tracking-[2px] text-center mb-6">
+          A few of the groups I&apos;ve worked with
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+          {logos.map((c) => (
+            <Image
+              key={c.src}
+              src={c.src}
+              alt={c.alt}
+              width={150}
+              height={125}
+              className="h-[60px] md:h-[80px] w-auto object-contain"
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -540,9 +380,38 @@ function FooterLinks() {
 }
 
 /* ============================================================
-   COPYRIGHT FOOTER
+   CLOSING CTA
    ============================================================ */
-function CopyrightFooter() {
+function Closing() {
+  return (
+    <section id="contact" className="bg-light-blue py-[70px] md:py-[100px]">
+      <div className="max-w-[760px] mx-auto px-6 text-center">
+        <h2 className="font-heading font-bold text-[32px] md:text-[44px] text-navy leading-[1.2] mb-5">
+          What would you fix first?
+        </h2>
+        <p className="font-body text-[19px] md:text-[21px] text-navy leading-[1.55] mb-8">
+          Tell me on a free 15-minute call. If I&apos;m not the right fit,
+          I&apos;ll point you to someone who is.
+        </p>
+        <CallButton />
+        <p className="font-body text-[16px] text-navy mt-8">
+          Need a custom website or app? That&apos;s my studio,{" "}
+          <Link
+            href="https://edodesign.co"
+            className="underline hover:text-green"
+          >
+            Edo Design Co.
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+function Footer() {
   const socials = [
     {
       icon: "/images/social-fb.png",
@@ -560,34 +429,63 @@ function CopyrightFooter() {
       alt: "LinkedIn",
     },
   ];
-
   return (
-    <footer className="bg-black py-4">
-      <div className="max-w-[1170px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-gray-footer text-[12px] text-center md:text-left">
-          Copyright 2026 | Super Simple Marketing | All Rights Reserved
-        </p>
-        <div className="flex items-center gap-3">
-          {socials.map((s) => (
-            <Link
-              key={s.alt}
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={s.alt}
-            >
-              <Image
-                src={s.icon}
-                alt={s.alt}
-                width={30}
-                height={30}
-                className="h-[30px] w-auto"
-              />
-            </Link>
-          ))}
+    <>
+      <section className="bg-cream py-8">
+        <div className="max-w-[1170px] mx-auto px-6 flex flex-col md:flex-row gap-8 md:items-start justify-between">
+          <div className="md:w-[45%]">
+            <Image
+              src="/images/logo.png"
+              alt="Super Simple Marketing"
+              width={180}
+              height={50}
+              className="mb-4 h-[50px] w-auto"
+            />
+            <p className="font-body text-[15px] text-navy leading-[1.5]">
+              Super Simple Marketing is Ed Oyama&apos;s marketing coaching and
+              content work, based in Gardena, California.
+            </p>
+          </div>
+          <div className="flex gap-12 font-body text-[17px]">
+            <div className="flex flex-col gap-1">
+              <Link href="#work" className="text-black hover:underline">Work</Link>
+              <Link href="#packages" className="text-black hover:underline">Packages</Link>
+              <Link href="#about" className="text-black hover:underline">About</Link>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Link href="/terms" className="text-black hover:underline">Terms of Service</Link>
+              <Link href="/privacy" className="text-black hover:underline">Privacy Policy</Link>
+            </div>
+          </div>
         </div>
-      </div>
-    </footer>
+      </section>
+      <footer className="bg-black py-4">
+        <div className="max-w-[1170px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-gray-footer text-[12px] text-center md:text-left">
+            Copyright 2026 | Super Simple Marketing | All Rights Reserved
+          </p>
+          <div className="flex items-center gap-3">
+            {socials.map((s) => (
+              <Link
+                key={s.alt}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.alt}
+              >
+                <Image
+                  src={s.icon}
+                  alt={s.alt}
+                  width={30}
+                  height={30}
+                  className="h-[30px] w-auto"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
 
@@ -599,15 +497,13 @@ export default function Home() {
     <>
       <Nav />
       <Hero />
-      <ServicePills />
-      <ProblemSection />
-      <SolutionsSection />
-      <AboutSection />
-      <LogosBar />
-      <HowItWorks />
-      <CtaSection />
-      <FooterLinks />
-      <CopyrightFooter />
+      <Work />
+      <HowIWork />
+      <Packages />
+      <Churches />
+      <About />
+      <Closing />
+      <Footer />
       <LeadDialog />
     </>
   );

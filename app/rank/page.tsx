@@ -42,7 +42,7 @@ export default function Rank() {
         </div>
 
         <p className="text-center font-body text-[14px] text-[#8a959b] mt-6">
-          We&apos;ll send back a simple map of where you show up across your
+          I&apos;ll send back a simple map of where you show up across your
           city. Free. No call required.
         </p>
 
