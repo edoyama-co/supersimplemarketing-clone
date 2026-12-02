@@ -387,10 +387,19 @@ function About() {
               where I learned marketing the hard way: no budget, a new
               language, and a town that had never heard of us.
             </p>
-            <p className="font-body text-[18px] md:text-[20px] text-navy leading-[1.55]">
+            <p className="font-body text-[18px] md:text-[20px] text-navy leading-[1.55] mb-4">
               I keep things simple because simple is what gets done. I&apos;d
               rather help you ship one good thing this month than hand you a
               plan you&apos;ll never open.
+            </p>
+            <p className="font-body text-[16px] md:text-[17px] text-navy leading-[1.55] italic">
+              I&apos;m a Certified Business Made Simple Coach and Small
+              Business Flight Plan Certified Coach. My business coaching lives
+              at{" "}
+              <Link href="https://edoyama.com" className="underline hover:text-green">
+                edoyama.com
+              </Link>
+              .
             </p>
           </div>
         </div>
