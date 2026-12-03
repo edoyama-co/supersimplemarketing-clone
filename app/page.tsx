@@ -99,6 +99,57 @@ function Workshop() {
   );
 }
 
+function LogoStrip() {
+  // Monochrome logos, sized by area (not height) so wide wordmarks and square badges look equal.
+  const logos = [
+    { src: "/images/logos/kiwanis.png", alt: "Kiwanis International", w: 188, h: 34 },
+    { src: "/images/logos/nco.png", alt: "North Central Ohio Church of the Nazarene", w: 240, h: 28 },
+    { src: "/images/logos/ucla.png", alt: "UCLA Career Center", w: 140, h: 46 },
+    { src: "/images/logos/pvld.png", alt: "Palos Verdes Library District", w: 159, h: 40 },
+    { src: "/images/logos/north-high.png", alt: "North High School", w: 164, h: 39 },
+    { src: "/images/logos/rotary.png", alt: "Rotary Club of Los Alamitos", w: 138, h: 52 },
+    { src: "/images/logos/vistage.png", alt: "Vistage", w: 182, h: 35 },
+    { src: "/images/logos/pv-chamber.png", alt: "Palos Verdes Peninsula Chamber of Commerce", w: 82, h: 79 },
+    { src: "/images/logos/the-lab.png", alt: "The Lab", w: 141, h: 46 },
+    { src: "/images/logos/bravecore.png", alt: "Bravecore", w: 140, h: 46 },
+    { src: "/images/logos/zden.png", alt: "zDen", w: 115, h: 56 },
+    { src: "/images/logos/abaie.png", alt: "Asian Business Association Inland Empire", w: 81, h: 78 },
+    { src: "/images/logos/exit-hours.png", alt: "Exit Hours", w: 136, h: 47 },
+    { src: "/images/logos/pvpar.png", alt: "Palos Verdes Peninsula Association of Realtors", w: 144, h: 44 },
+    { src: "/images/logos/crossfit-provoke.png", alt: "CrossFit Provoke", w: 86, h: 75 },
+    { src: "/images/logos/bhhs.png", alt: "Berkshire Hathaway HomeServices", w: 127, h: 50 },
+    { src: "/images/logos/top-tyr.png", alt: "Top Tyr Training", w: 111, h: 57 },
+    { src: "/images/logos/stroll.png", alt: "Stroll Magazine", w: 170, h: 38 },
+  ];
+  const row = (hidden: boolean) => (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {logos.map((l) => (
+        <li key={l.src} className="px-7 md:px-10 flex items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={l.src} alt={hidden ? "" : l.alt} width={l.w} height={l.h} style={{ width: l.w, height: l.h }} className="opacity-70 max-w-none" loading="lazy" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="pb-14 md:pb-20">
+      <div className={wrap}>
+        <p className="font-chunky! font-bold text-ink/70 text-[15px] md:text-[17px] uppercase tracking-[0.1em] text-center mb-5">
+          Places I&apos;ve worked with and spoken at (logo version)
+        </p>
+        <div className="bg-white rounded-[28px] overflow-hidden py-7 md:py-9">
+          <div className="ssm-marquee-wrap overflow-hidden">
+            <div className="ssm-marquee flex w-max" style={{ animationDuration: "80s" }}>
+              {row(false)}
+              {row(true)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ============================================================
    OFFERS: front-door tune-ups as color-block cards
    ============================================================ */
@@ -288,6 +339,7 @@ function LogosBar() {
     "UCLA Career Center",
     "Palos Verdes Library District",
     "North High School",
+    "Rotary Club of Los Alamitos",
     "Vistage",
     "Palos Verdes Peninsula Chamber of Commerce",
     "The Lab",
@@ -557,6 +609,7 @@ export default function Home() {
       <Value />
       <AboutSection />
       <LogosBar />
+      <LogoStrip />
       <HowItWorks />
       <Offers />
       <Workshop />
