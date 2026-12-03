@@ -431,24 +431,13 @@ function LongVersion() {
     <section className="pb-16 md:pb-24">
       <div className={`${wrap} max-w-[860px]!`}>
         <h2 className="font-chunky! font-black text-ink text-[28px] md:text-[36px] leading-[1.05] tracking-[-0.02em] mb-5">
-          Simple marketing for small businesses in Gardena and the South Bay
+          Simple marketing for South Bay small businesses
         </h2>
         <p className="font-chunky text-ink/85 text-[18px] md:text-[20px] leading-[1.6]">
-          At Super Simple Marketing, I help small business owners, especially the ones
-          running it solo with a few good subcontractors, become the business
-          people in town recommend. To get there, customers need to
-          understand what you do in a few seconds. The problem is that you
-          don&apos;t know what to say, where to say it, or who to say it to. So
-          it all falls flat, and you feel like you&apos;re working hard for
-          nothing. I believe
-          marketing should be simple enough to actually get done. I&apos;ve run
-          my own business solo for about five years, and I do this work every
-          month for a district of about 60 churches in Ohio, a Torrance
-          newsletter with over 300 readers, and a home dog groomer who reached
-          Google&apos;s top 3. Here&apos;s how it works: fix your message, put
-          it to work with one tune-up, then keep going if it fits. Book a free
-          15-minute call, or come to the live workshop first. Either way, you
-          can stop guessing at your marketing and start getting calls.
+          I run Super Simple Marketing out of Gardena. I help small business
+          owners across the South Bay, especially the ones running it solo with
+          a few good subcontractors, say what they do so the right customers
+          call. Start with a free 15-minute call or the live workshop.
         </p>
       </div>
     </section>
