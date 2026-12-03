@@ -218,9 +218,10 @@ function HowItWorks() {
    ABOUT + PROOF
    ============================================================ */
 function AboutSection() {
+  // Verbatim from Google reviews (checked on the listing Dec 2, 2026)
   const quotes = [
-    "Ed is great at making marketing simple! ... He makes marketing not so scary for this business owner who hates marketing haha.",
-    "I've learned more from Ed in two coaching calls than I ever did by watching countless YouTube videos.",
+    { q: "He's super approachable, friendly, and makes marketing not so scary for this business owner who hates marketing haha.", who: "Cara Martinez" },
+    { q: "I've learned more from Ed in two coaching calls than I ever did by watching countless YouTube videos on how to excel in different avenues of marketing.", who: "Pat DiMeo" },
   ];
   return (
     <section id="about" className="py-14 md:py-20 scroll-mt-24">
@@ -262,10 +263,11 @@ function AboutSection() {
             5.0 on Google from 49 reviews
           </p>
           <div className="space-y-4 mb-10">
-            {quotes.map((q) => (
-              <blockquote key={q} className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.45] pl-5 border-l-[6px] border-ssm-orange">
-                &ldquo;{q}&rdquo;
-              </blockquote>
+            {quotes.map(({ q, who }) => (
+              <figure key={who} className="pl-5 border-l-[6px] border-ssm-orange">
+                <blockquote className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.45]">&ldquo;{q}&rdquo;</blockquote>
+                <figcaption className="font-chunky font-bold text-ink/65 text-[15px] md:text-[16px] mt-1">{who}</figcaption>
+              </figure>
             ))}
           </div>
           <OrangeButton />
