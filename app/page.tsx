@@ -51,13 +51,6 @@ function Hero() {
             className="relative rounded-[24px] w-full h-auto object-cover"
             priority
           />
-          <Image
-            src="/images/v3/mascot.png"
-            alt=""
-            width={294}
-            height={305}
-            className="absolute -top-12 right-2 md:-top-16 md:right-6 w-[84px] md:w-[124px] h-auto -rotate-6"
-          />
         </div>
       </div>
     </section>
@@ -190,7 +183,7 @@ function Offers() {
                 alt={o.alt}
                 width={o.w}
                 height={o.h}
-                className={`w-full aspect-[4/3] sm:aspect-[4/5] object-cover ${o.pos} rounded-[18px] mb-5`}
+                className={`w-full aspect-square object-cover ${o.pos} rounded-[18px] mb-5`}
               />
               <h3 className="font-chunky! font-black text-ink text-[28px] lg:text-[27px] xl:text-[30px] leading-[1] tracking-[-0.02em] mb-2">
                 {o.heading}
@@ -225,22 +218,22 @@ function HowItWorks() {
   const steps = [
     {
       img: "/images/v3/step-1.png",
-      w: 170,
-      h: 148,
+      w: 480,
+      h: 419,
       heading: "1. Fix your message",
       desc: "Say what you do in one line a customer gets right away. Start at my live workshop, or on a free 15-minute call.",
     },
     {
       img: "/images/v3/step-2.png",
-      w: 168,
-      h: 144,
+      w: 480,
+      h: 415,
       heading: "2. Put it to work",
       desc: "One tune-up, done this week: your homepage, your socials, or an hour of video.",
     },
     {
       img: "/images/v3/step-3.png",
-      w: 120,
-      h: 148,
+      w: 386,
+      h: 480,
       heading: "3. Keep going, if it fits",
       desc: "I take on a handful of ongoing clients: weekly content, website and Google care, or marketing coaching. If we're a fit, we talk about what's next.",
     },
