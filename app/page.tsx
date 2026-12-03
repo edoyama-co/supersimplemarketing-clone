@@ -374,54 +374,6 @@ function CtaSection() {
 /* ============================================================
    STAKES
    ============================================================ */
-/* Faint whiteboard sketch behind the problem section: a page wireframe,
-   a phone, a speech bubble, a question mark, arrows. Pure CSS motion. */
-function Whiteboard() {
-  const paths: [string, number][] = [
-    // page wireframe, top right
-    ["M905 40 H1150 Q1160 40 1160 50 V185 Q1160 195 1150 195 H905 Q895 195 895 185 V50 Q895 40 905 40 Z", 0],
-    ["M895 68 H1160", 0.4],
-    ["M915 95 H1060 M915 118 H1120 M915 141 H1010", 0.8],
-    ["M915 160 H995 V180 H915 Z", 1.2],
-    // circled question mark
-    ["M775 38 a30 30 0 1 0 0.1 0", 1.6],
-    ["M763 47 q2 -13 13 -13 q13 0 12 12 q-1 8 -11 12 v8 M777 78 v1", 2],
-    // speech bubble, bottom left
-    ["M60 330 q0 -40 60 -40 h70 q60 0 60 40 q0 40 -60 40 h-60 l-35 26 l8 -28 q-43 -4 -43 -38 z", 2.4],
-    // arrow from bubble to the phone
-    ["M270 345 C 480 420, 760 410, 1010 330", 3],
-    ["M990 318 L1012 330 L992 347", 3.6],
-    // phone wireframe, bottom right
-    ["M1040 250 h70 q10 0 10 10 v120 q0 10 -10 10 h-70 q-10 0 -10 -10 v-120 q0 -10 10 -10 z M1062 270 h26", 3.9],
-    // underline squiggle under the heading area
-    ["M60 140 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0", 4.4],
-  ];
-  return (
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      viewBox="0 0 1200 420"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <style>{`
-        .wb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw 10s ease-in-out infinite; }
-        @keyframes wb-draw {
-          0% { stroke-dashoffset: 1; opacity: 1; }
-          30% { stroke-dashoffset: 0; opacity: 1; }
-          85% { stroke-dashoffset: 0; opacity: 1; }
-          100% { stroke-dashoffset: 0; opacity: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) { .wb-line { animation: none; stroke-dashoffset: 0; } }
-      `}</style>
-      <g fill="none" stroke="#111" strokeOpacity="0.13" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        {paths.map(([d, delay]) => (
-          <path key={d} d={d} pathLength={1} className="wb-line" style={{ animationDelay: `${delay}s` }} />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
 function Stakes() {
   const gaps = [
     {
@@ -440,8 +392,7 @@ function Stakes() {
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
-        <div className="relative overflow-hidden bg-white text-ink rounded-[28px] px-6 py-9 md:px-12 md:py-12 border-[3px] border-ink">
-          <Whiteboard />
+        <div className="relative bg-white text-ink rounded-[28px] px-6 py-9 md:px-12 md:py-12">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
             If you&apos;re not marketing your business, it comes down to one
@@ -501,11 +452,55 @@ function LongVersion() {
 }
 
 /* ============================================================
+   BACKDROP: flat brand-color dots and shapes drifting slowly
+   behind the whole page (Ed, Dec 2: "pantone dots moving behind things")
+   ============================================================ */
+function Backdrop() {
+  // [shape, color, size px, left %, top %, animation, duration s, delay s]
+  const shapes: [string, string, number, number, number, string, number, number][] = [
+    ["dot", "#F25C2E", 140, 6, 14, "ssm-drift-a", 46, 0],
+    ["dot", "#FFC93C", 90, 82, 8, "ssm-drift-b", 54, -12],
+    ["dot", "#99D8F6", 180, 70, 46, "ssm-drift-c", 62, -20],
+    ["tri", "#FFC93C", 110, 18, 62, "ssm-drift-b", 58, -30],
+    ["dot", "#F25C2E", 60, 48, 30, "ssm-drift-c", 40, -8],
+    ["sq", "#99D8F6", 90, 30, 88, "ssm-drift-a", 66, -40],
+    ["dot", "#FFC93C", 130, 88, 78, "ssm-drift-a", 50, -25],
+    ["tri", "#F25C2E", 80, 58, 92, "ssm-drift-c", 52, -15],
+  ];
+  return (
+    <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+      <style>{`
+        .ssm-shape { position: absolute; opacity: 0.32; will-change: transform; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+        @keyframes ssm-drift-a { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(60px, 90px) rotate(40deg); } }
+        @keyframes ssm-drift-b { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-80px, 50px) rotate(-35deg); } }
+        @keyframes ssm-drift-c { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(40px, -70px) rotate(25deg); } }
+        @media (prefers-reduced-motion: reduce) { .ssm-shape { animation: none !important; } }
+      `}</style>
+      {shapes.map(([shape, color, size, left, top, anim, dur, delay], i) => (
+        <svg
+          key={i}
+          className="ssm-shape"
+          width={size}
+          height={size}
+          viewBox="0 0 100 100"
+          style={{ left: `${left}%`, top: `${top}%`, animationName: anim, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}
+        >
+          {shape === "dot" && <circle cx="50" cy="50" r="50" fill={color} />}
+          {shape === "sq" && <rect x="8" y="8" width="84" height="84" rx="18" fill={color} />}
+          {shape === "tri" && <path d="M50 8 Q55 8 58 13 L94 80 Q97 88 88 88 H12 Q3 88 6 80 L42 13 Q45 8 50 8 Z" fill={color} />}
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+/* ============================================================
    PAGE
    ============================================================ */
 export default function Home() {
   return (
-    <div className="ssm-v3 bg-ssm-cream text-ink">
+    <div className="ssm-v3 relative isolate bg-ssm-cream text-ink">
+      <Backdrop />
       <Nav />
       <Hero />
       <Stakes />
