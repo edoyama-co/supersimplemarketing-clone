@@ -240,8 +240,8 @@ function HowItWorks() {
       img: "/images/v3/step-3.png",
       w: 394,
       h: 480,
-      heading: "3. Keep going, if it fits",
-      desc: "I take on a handful of ongoing clients: weekly content, website and Google care, or marketing coaching. If we're a fit, we talk about what's next.",
+      heading: "3. Fine-tune and grow",
+      desc: "We watch your stats closely, find the little tweaks that make a big difference, and keep your marketing running while you run your business.",
     },
   ];
   return (
