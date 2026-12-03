@@ -51,6 +51,13 @@ function Hero() {
             className="relative rounded-[24px] w-full h-auto object-cover"
             priority
           />
+          <Image
+            src="/images/v3/mascot.png"
+            alt=""
+            width={294}
+            height={305}
+            className="absolute -bottom-8 -left-4 md:-bottom-12 md:-left-10 w-[92px] md:w-[136px] h-auto rotate-[-8deg]"
+          />
         </div>
       </div>
     </section>
