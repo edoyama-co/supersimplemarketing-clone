@@ -43,10 +43,10 @@ function Hero() {
             aria-hidden="true"
           />
           <Image
-            src="/images/v3/ed-lobby-laughing-closeup.webp"
+            src="/images/v3/ed-lobby-laughing-closeup-relit.webp"
             alt="Ed Oyama laughing in a lobby"
-            width={1200}
-            height={900}
+            width={1108}
+            height={832}
             className="relative rounded-[24px] w-full h-auto object-cover"
             priority
           />
@@ -390,8 +390,8 @@ function Stakes() {
       body: "Website, Instagram, Google, email. It all feels technical and a little overwhelming.",
     },
     {
-      head: "You don't know who to say it to. (Who needs a niche, anyway?)",
-      body: "So you talk to everyone, and it lands with no one.",
+      head: "You don't know who to say it to.",
+      body: "Who needs a niche, anyway? So you talk to everyone, and it lands with no one.",
     },
   ];
   return (
@@ -402,14 +402,10 @@ function Stakes() {
           <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
             Here are three reasons you might not market your business:
           </h2>
-          <ul className="grid md:grid-cols-3 gap-6 md:gap-8 mb-8">
+          <ul className="grid md:grid-cols-3 gap-7 md:gap-10 mb-9">
             {gaps.map((g) => (
-              <li key={g.head} className="font-chunky">
-                <p className="font-extrabold text-[20px] md:text-[22px] leading-[1.2] mb-2">
-                  <span className="text-ssm-orange mr-2" aria-hidden="true">✕</span>
-                  {g.head}
-                </p>
-                <p className="text-ink/75 text-[17px] md:text-[18px] leading-[1.45]">{g.body}</p>
+              <li key={g.head}>
+                <Point marker={<span className="text-ssm-orange text-[30px] font-black leading-none" aria-hidden="true">✕</span>} head={g.head} body={g.body} />
               </li>
             ))}
           </ul>
@@ -444,6 +440,19 @@ function LongVersion() {
   );
 }
 
+/* One point in a three-up list: marker on the left, text lined up beside it */
+function Point({ marker, head, body }: { marker: React.ReactNode; head: string; body: string }) {
+  return (
+    <div className="flex gap-4 items-start">
+      <div className="w-8 shrink-0 flex justify-center pt-1">{marker}</div>
+      <div>
+        <h3 className="font-chunky! font-extrabold text-ink text-[24px] md:text-[28px] leading-[1.12] tracking-[-0.01em] mb-2">{head}</h3>
+        <p className="font-chunky text-ink/75 text-[18px] md:text-[20px] leading-[1.45]">{body}</p>
+      </div>
+    </div>
+  );
+}
+
 /* ============================================================
    VALUE: the three problems, flipped
    ============================================================ */
@@ -459,13 +468,9 @@ function Value() {
         <h2 className="font-chunky! font-black text-ink text-[34px] md:text-[48px] leading-[1] tracking-[-0.03em] mb-8 md:mb-10">
           Marketing doesn&apos;t have to be this way:
         </h2>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-7 md:gap-10">
           {wins.map((w) => (
-            <div key={w.head}>
-              <span className={`block w-12 h-12 rounded-full ${w.dot} mb-4`} aria-hidden="true" />
-              <h3 className="font-chunky! font-extrabold text-ink text-[24px] md:text-[27px] leading-[1.15] mb-2">{w.head}</h3>
-              <p className="font-chunky text-ink/80 text-[17px] md:text-[19px] leading-[1.45]">{w.body}</p>
-            </div>
+            <Point key={w.head} marker={<span className={`block w-7 h-7 rounded-full ${w.dot}`} aria-hidden="true" />} head={w.head} body={w.body} />
           ))}
         </div>
       </div>
