@@ -34,7 +34,7 @@ function Hero() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <OrangeButton />
-            <OutlineButton href="#services">See the tune-ups</OutlineButton>
+            <OutlineButton href="#services">See starter services</OutlineButton>
           </div>
         </div>
 
@@ -109,11 +109,10 @@ function Offers() {
       <div className={wrap}>
         <div className="mb-10 md:mb-12 max-w-[760px]">
           <h2 className="font-chunky! font-black text-ink text-[36px] sm:text-[40px] md:text-[60px] leading-[0.98] tracking-[-0.03em] mb-3">
-            Start with one tune-up.
+            Starter services
           </h2>
           <p className="font-chunky text-ink/80 text-[19px] md:text-[22px] leading-[1.4]">
-            Small, fixed-price tune-ups. Each one puts your message where
-            customers will see it.
+            Don&apos;t know where to start? Here are a few popular options.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mb-10">
@@ -558,8 +557,8 @@ export default function Home() {
       <Value />
       <AboutSection />
       <LogosBar />
-      <Offers />
       <HowItWorks />
+      <Offers />
       <Workshop />
       <CtaSection />
       <LongVersion />
