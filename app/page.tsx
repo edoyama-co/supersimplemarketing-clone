@@ -120,6 +120,8 @@ function LogoStrip() {
     { src: "/images/logos/crossfit-provoke.png", alt: "CrossFit Provoke", w: 86, h: 75 },
     { src: "/images/logos/bhhs.png", alt: "Berkshire Hathaway HomeServices", w: 127, h: 50 },
     { src: "/images/logos/top-tyr.png", alt: "Top Tyr Training", w: 111, h: 57 },
+    { src: "/images/logos/centenary.png", alt: "Centenary United Methodist Church", w: 161, h: 40 },
+    { src: "/images/logos/bci.png", alt: "Build Change Impact", w: 161, h: 40 },
     { src: "/images/logos/stroll.png", alt: "Stroll Magazine", w: 170, h: 38 },
   ];
   const row = (hidden: boolean) => (
@@ -353,6 +355,8 @@ function LogosBar() {
     "CrossFit Provoke",
     "Berkshire Hathaway HomeServices",
     "Top Tyr Training",
+    "Centenary United Methodist Church",
+    "Build Change Impact",
     "Stroll Magazine",
   ];
   const dots = ["bg-ssm-orange", "bg-ssm-yellow", "bg-ssm-sky"];
