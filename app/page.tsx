@@ -43,10 +43,10 @@ function Hero() {
             aria-hidden="true"
           />
           <Image
-            src="/images/v3/ed-lobby-laughing-closeup-relit.webp"
+            src="/images/v3/ed-lobby-flash.webp"
             alt="Ed Oyama laughing in a lobby"
-            width={1108}
-            height={832}
+            width={1600}
+            height={1200}
             className="relative rounded-[24px] w-full h-auto object-cover"
             priority
           />
