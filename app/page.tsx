@@ -481,9 +481,9 @@ function Point({ marker, head, body, center = false, dark = false }: { marker: R
    ============================================================ */
 function Value() {
   const wins = [
-    { dot: "bg-ssm-orange", head: "You never think about it.", body: "You tell me about your business for an hour. I handle the posts, the video, the website. (Finally.)" },
-    { dot: "bg-white", head: "You're everywhere!", body: "Google, your website, socials. Your people just can't get away from you." },
-    { dot: "bg-ssm-sky", head: "You're booked solid.", body: "With people who already trust you, while you're busy running the business." },
+    { dot: "bg-ssm-orange", head: "It's handled.", body: "One hour with me, and your marketing's done. (Finally.)" },
+    { dot: "bg-white", head: "You're everywhere!", body: "That's what people say when they meet you. You're in their socials and their inbox." },
+    { dot: "bg-ssm-sky", head: "You're booked solid!", body: "Clients can't wait to work with you. People you love, who pay you well." },
   ];
   return (
     <section className="pb-14 md:pb-20">
