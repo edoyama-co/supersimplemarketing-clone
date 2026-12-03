@@ -397,15 +397,15 @@ function Stakes() {
   const gaps = [
     {
       head: "You don't know what to say.",
-      body: "You sit down to post, stare at a blank screen, and close the app.",
+      body: "So you sit down to post, stare at a blank screen... and put it off till next week. (again.)",
     },
     {
       head: "You don't know where to say it.",
-      body: "Website, Instagram, Google, email. It all feels technical and a little overwhelming.",
+      body: "Instagram? LinkedIn? Website? It all feels technical and a little overwhelming. (it is!)",
     },
     {
       head: "You don't know who to say it to.",
-      body: "Who needs a niche, anyway? So you talk to everyone, and it lands with no one.",
+      body: "Niche? No way! So you talk to everyone and it lands with no one.",
     },
   ];
   return (
@@ -414,7 +414,7 @@ function Stakes() {
         <div className="relative bg-navy text-white rounded-[28px] px-6 py-10 md:px-12 md:py-14">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 max-w-[24ch] mx-auto text-center">
-            Here&apos;s three reasons your marketing isn&apos;t working:
+            There&apos;s three reasons your marketing isn&apos;t working:
           </h2>
           <ul className="grid md:grid-cols-3 gap-7 md:gap-10 mb-12 md:mb-14">
             {gaps.map((g) => (
