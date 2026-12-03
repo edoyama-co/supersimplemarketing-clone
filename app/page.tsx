@@ -381,12 +381,12 @@ function Stakes() {
       body: "You have plenty of ideas. You just don't know where to start.",
     },
     {
-      head: "You don't know who to say it to.",
-      body: "So you talk to everyone, and it lands with no one.",
-    },
-    {
       head: "You don't know where to say it.",
       body: "Website, Instagram, Google, email. It all feels technical and a little overwhelming.",
+    },
+    {
+      head: "You don't know who to say it to.",
+      body: "So you talk to everyone, and it lands with no one.",
     },
   ];
   return (
@@ -394,7 +394,8 @@ function Stakes() {
       <div className={wrap}>
         <div className="bg-ink text-ssm-cream rounded-[28px] px-6 py-9 md:px-12 md:py-12">
           <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
-            99% of marketing problems are really messaging problems.
+            If you&apos;re not marketing your business, it comes down to one
+            thing:
           </h2>
           <ul className="grid md:grid-cols-3 gap-6 md:gap-8 mb-8">
             {gaps.map((g) => (
@@ -408,7 +409,7 @@ function Stakes() {
             ))}
           </ul>
           <p className="font-chunky font-extrabold text-[22px] md:text-[26px] text-ssm-yellow">
-            So it all falls flat.
+            That&apos;s a message problem, and it&apos;s the easiest part to fix.
           </p>
         </div>
       </div>
@@ -430,10 +431,10 @@ function LongVersion() {
           At Super Simple Marketing, I help small business owners, especially the ones
           running it solo with a few good subcontractors, become the business
           people in town recommend. To get there, customers need to
-          understand what you do in a few seconds. The problem is that most
-          marketing problems are really messaging problems: you don&apos;t know
-          what to say, who to say it to, or where to say it. So it all falls
-          flat, and you feel like you&apos;re working hard for nothing. I believe
+          understand what you do in a few seconds. The problem is that you
+          don&apos;t know what to say, where to say it, or who to say it to. So
+          it all falls flat, and you feel like you&apos;re working hard for
+          nothing. I believe
           marketing should be simple enough to actually get done. I&apos;ve run
           my own business solo for about five years, and I do this work every
           month for a district of about 60 churches in Ohio, a Torrance
