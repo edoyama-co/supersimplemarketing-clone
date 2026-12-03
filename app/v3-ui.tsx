@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LogoMark } from "./logo-mark";
 
 /* Shared pieces for the v3 look (homepage + /services). */
 
@@ -55,14 +56,7 @@ export function Nav() {
     <nav className="bg-ssm-cream/95 backdrop-blur sticky top-0 z-50 border-b border-ink/5">
       <div className={`${wrap} py-3 md:py-5 flex items-center justify-between gap-4`}>
         <Link href="/" className="flex items-center gap-3 shrink-0">
-          <Image
-            src="/images/v3/logo-s.png"
-            alt=""
-            width={96}
-            height={96}
-            className="h-[42px] w-[42px] md:h-[60px] md:w-[60px]"
-            priority
-          />
+          <LogoMark className="h-[42px] w-[42px] md:h-[60px] md:w-[60px]" />
           <span className="font-chunky! font-black text-ink text-[17px] md:text-[24px] leading-[0.95] tracking-[-0.02em]">
             Super Simple
             <br />
@@ -113,7 +107,7 @@ export function Footer() {
       <div className={`${wrap} py-12 md:py-14 grid md:grid-cols-[1.3fr_1fr] gap-10`}>
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <Image src="/images/v3/logo-s.png" alt="" width={96} height={96} className="h-[48px] w-[48px]" />
+            <LogoMark className="h-[48px] w-[48px]" />
             <span className="font-chunky! font-black text-[22px] leading-[0.95] tracking-[-0.02em]">
               Super Simple
               <br />
