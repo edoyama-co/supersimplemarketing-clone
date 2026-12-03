@@ -121,9 +121,8 @@ export function Footer() {
             </span>
           </div>
           <p className="font-chunky text-[18px] md:text-[20px] text-ssm-cream/90 max-w-[460px]">
-            Local marketing coach in Gardena, California. Ed Oyama&apos;s
-            coaching and content work for small businesses, churches and
-            nonprofits.
+            A small marketing agency in Gardena, California. Websites, social
+            and video for small businesses, churches and nonprofits.
           </p>
         </div>
         <div className="flex flex-col gap-2">
