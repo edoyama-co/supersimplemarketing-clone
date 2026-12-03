@@ -30,15 +30,15 @@ export function LogoMark({ className = "" }: { className?: string }) {
         <Image src="/images/v3/logo-s-letter.png" alt="" width={191} height={192} className="relative w-full h-full" priority />
       </span>
       <svg className="ssm-lines" viewBox="-40 -40 180 180" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">
-        <path pathLength={1} d="M26 8 L16 -6" />
-        <path pathLength={1} d="M14 22 L-2 15" />
-        <path pathLength={1} d="M74 8 L84 -6" />
-        <path pathLength={1} d="M86 22 L102 15" />
-        <path pathLength={1} d="M92 52 L108 54" />
+        <path pathLength={1} d="M22 2 L16 -6" />
+        <path pathLength={1} d="M10 18 L0 14" />
+        <path pathLength={1} d="M78 2 L84 -6" />
+        <path pathLength={1} d="M90 18 L100 14" />
+        <path pathLength={1} d="M96 52 L106 53" />
       </svg>
       <style>{`
         .ssm-logo{overflow:visible}
-        .ssm-bubble{transform-origin:18% 92%}
+        .ssm-bubble{transform-origin:45% 60%}
         .ssm-letter{transform-origin:50% 62%}
         .ssm-nub{position:absolute;left:46%;width:7.6%;height:12%;background:#fff;border-radius:2px;transform:scaleY(0)}
         .ssm-nub-top{top:13.5%;transform-origin:50% 100%}
@@ -69,15 +69,16 @@ export function LogoMark({ className = "" }: { className?: string }) {
           82%{transform:scaleY(1.07)}
           100%{transform:scaleY(1)}}
         @keyframes ssmShake{
-          0%,34%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,0,.3,1)}
-          44%{transform:rotate(-7deg)}
-          54%{transform:rotate(5deg)}
-          64%{transform:rotate(-3deg)}
-          76%{transform:rotate(1.5deg)}
-          88%{transform:rotate(-.5deg)}
-          100%{transform:rotate(0)}}
-        @keyframes ssmLines{0%,34%{opacity:0;transform:scale(.9)}44%{opacity:1}78%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(1.1)}}
-        @keyframes ssmDraw{0%,34%{stroke-dashoffset:1}52%,100%{stroke-dashoffset:0}}
+          0%{transform:scale(1) rotate(0);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+          18%{transform:scale(.88) rotate(0);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+          40%{transform:scale(1.12) rotate(-6deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+          52%{transform:scale(.97) rotate(5deg)}
+          64%{transform:scale(1.04) rotate(-3deg)}
+          76%{transform:scale(.99) rotate(1.5deg)}
+          88%{transform:scale(1.01) rotate(-.5deg)}
+          100%{transform:scale(1) rotate(0)}}
+        @keyframes ssmLines{0%,36%{opacity:0;transform:scale(.92)}42%{opacity:1}54%{opacity:1;transform:scale(1.05)}64%,100%{opacity:0;transform:scale(1.08)}}
+        @keyframes ssmDraw{0%,36%{stroke-dashoffset:1}46%,100%{stroke-dashoffset:0}}
         @keyframes ssmNub-suck{
           0%{transform:scaleY(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
           28%{transform:scaleY(1.16);animation-timing-function:cubic-bezier(.6,0,.85,.3)}
@@ -87,7 +88,7 @@ export function LogoMark({ className = "" }: { className?: string }) {
           76%{transform:scale(1.07,.93)}
           90%{transform:scale(.98,1.02)}
           100%{transform:scale(1,1)}}
-        @keyframes ssmNudge{0%,62%{transform:rotate(0)}78%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+        @keyframes ssmNudge{0%,58%{transform:scale(1) rotate(0);animation-timing-function:cubic-bezier(.4,0,.6,1)}74%{transform:scale(.93) rotate(2deg);animation-timing-function:cubic-bezier(.3,0,.2,1)}88%{transform:scale(1.03) rotate(-.5deg)}100%{transform:scale(1) rotate(0)}}
 
         @media (prefers-reduced-motion:reduce){
           .ssm-logo[data-s] *{animation:none!important}
