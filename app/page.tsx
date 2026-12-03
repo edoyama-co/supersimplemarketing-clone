@@ -25,11 +25,11 @@ function Hero() {
       <div className={`${wrap} grid md:grid-cols-[1fr_1.05fr] gap-12 md:gap-14 items-center`}>
         <div>
           <h1 className="font-chunky! font-black text-ink text-[52px] sm:text-[64px] lg:text-[84px] leading-[0.95] tracking-[-0.035em] mb-6">
-            Marketing you&apos;ll actually get done.
+            Marketing that simply works.
           </h1>
           <p className="font-chunky! font-medium text-ink/85 text-[20px] md:text-[24px] leading-[1.35] mb-8 max-w-[560px]">
-            I help small business owners find the easiest next marketing move,
-            and I help them make it happen!
+            I help small business owners find the easiest next marketing move
+            that brings in more customers, and I help them make it happen!
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <OrangeButton />
