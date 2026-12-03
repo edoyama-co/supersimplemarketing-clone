@@ -414,7 +414,7 @@ function Stakes() {
         <div className="relative bg-navy text-white rounded-[28px] px-6 py-10 md:px-12 md:py-14">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 max-w-[24ch] mx-auto text-center">
-            There&apos;s three reasons your marketing isn&apos;t working:
+            Sound familiar?
           </h2>
           <ul className="grid md:grid-cols-3 gap-7 md:gap-10 mb-12 md:mb-14">
             {gaps.map((g) => (
@@ -424,7 +424,7 @@ function Stakes() {
             ))}
           </ul>
           <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ssm-orange max-w-[24ch] mx-auto text-center">
-            And it feels like a waste of time and money, so you back off.
+            And since it feels like a waste of time and money, you back off.
           </p>
           </div>
         </div>
