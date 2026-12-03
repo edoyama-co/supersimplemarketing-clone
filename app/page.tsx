@@ -445,19 +445,21 @@ function Point({ marker, head, body, center = false }: { marker: React.ReactNode
 function Value() {
   const wins = [
     { dot: "bg-ssm-orange", head: "Done this week.", body: "Small, fixed-price jobs. No long contract, no six-month project." },
-    { dot: "bg-ssm-yellow", head: "Sounds like you.", body: "Your words and your customers' words, not marketing-speak." },
+    { dot: "bg-white", head: "Sounds like you.", body: "Your words and your customers' words, not marketing-speak." },
     { dot: "bg-ssm-sky", head: "Simple to keep up.", body: "Nothing you need a marketing team to run once I hand it back." },
   ];
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
-        <h2 className="font-chunky! font-black text-ink text-[34px] md:text-[48px] leading-[1] tracking-[-0.03em] mb-8 md:mb-10">
+        <div className="bg-ssm-yellow text-ink rounded-[28px] px-6 py-10 md:px-12 md:py-14">
+        <h2 className="font-chunky! font-black text-ink text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 text-center">
           Marketing doesn&apos;t have to be this way:
         </h2>
         <div className="grid md:grid-cols-3 gap-7 md:gap-10">
           {wins.map((w) => (
             <Point key={w.head} marker={<span className={`block w-7 h-7 rounded-full ${w.dot}`} aria-hidden="true" />} head={w.head} body={w.body} />
           ))}
+        </div>
         </div>
       </div>
     </section>
