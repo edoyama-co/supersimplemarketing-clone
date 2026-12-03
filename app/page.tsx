@@ -483,9 +483,9 @@ function Point({ marker, head, body, center = false }: { marker: React.ReactNode
    ============================================================ */
 function Value() {
   const wins = [
-    { dot: "bg-ssm-orange", head: "You know what to say.", body: "One clear line about what you do. Customers get it right away and repeat it to their friends." },
-    { dot: "bg-white", head: "You show up where they look.", body: "Your website, Google and socials all say the same thing, so new people find you without you chasing them." },
-    { dot: "bg-ssm-sky", head: "The right people call.", body: "Customers who fit, already sold on you, asking when you can start." },
+    { dot: "bg-ssm-orange", head: "You love marketing.", body: "You know what to say, and people actually want to hear it." },
+    { dot: "bg-white", head: "You're everywhere!", body: "Google, your website, socials. Your people just can't get away from you." },
+    { dot: "bg-ssm-sky", head: "You're booked solid.", body: "Working with people you love, who found you and already trust you." },
   ];
   return (
     <section className="pb-14 md:pb-20">
