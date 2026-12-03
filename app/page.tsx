@@ -263,8 +263,13 @@ function AboutSection() {
         </div>
         <div>
           <h2 className="font-chunky! font-black text-ink text-[40px] md:text-[56px] leading-[1] tracking-[-0.03em] mb-8">
-            Does it actually work?
+            I&apos;ve been where you are.
           </h2>
+          <p className="font-chunky text-ink/85 text-[19px] md:text-[21px] leading-[1.45] mb-6">
+            Marketing can feel technical and a little overwhelming. I keep it
+            simple, because simple is what gets done. And I do this work every
+            month, for real businesses:
+          </p>
           <div className="space-y-5 mb-8">
             {proof.map((p) => (
               <p
@@ -452,6 +457,35 @@ function LongVersion() {
 }
 
 /* ============================================================
+   VALUE: the three problems, flipped
+   ============================================================ */
+function Value() {
+  const wins = [
+    { dot: "bg-ssm-orange", head: "Know what to say.", body: "One clear line about what you do, in words your customers get." },
+    { dot: "bg-ssm-yellow", head: "Say it where it counts.", body: "Your website, socials and Google listing all saying the same thing." },
+    { dot: "bg-ssm-sky", head: "Say it to the right people.", body: "The customers you actually want, not everyone at once." },
+  ];
+  return (
+    <section className="pb-14 md:pb-20">
+      <div className={wrap}>
+        <h2 className="font-chunky! font-black text-ink text-[34px] md:text-[48px] leading-[1] tracking-[-0.03em] mb-8 md:mb-10">
+          Fix the message, and the rest gets easier.
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {wins.map((w) => (
+            <div key={w.head}>
+              <span className={`block w-12 h-12 rounded-full ${w.dot} mb-4`} aria-hidden="true" />
+              <h3 className="font-chunky! font-extrabold text-ink text-[24px] md:text-[27px] leading-[1.15] mb-2">{w.head}</h3>
+              <p className="font-chunky text-ink/80 text-[17px] md:text-[19px] leading-[1.45]">{w.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
    BACKDROP: flat brand-color dots and shapes drifting slowly
    behind the whole page (Ed, Dec 2: "pantone dots moving behind things")
    ============================================================ */
@@ -504,9 +538,10 @@ export default function Home() {
       <Nav />
       <Hero />
       <Stakes />
-      <Offers />
+      <Value />
       <AboutSection />
       <LogosBar />
+      <Offers />
       <HowItWorks />
       <Workshop />
       <CtaSection />
