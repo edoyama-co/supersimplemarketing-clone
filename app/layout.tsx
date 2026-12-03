@@ -21,14 +21,14 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Super Simple Marketing | Marketing Coach + Content, Gardena CA",
+  title: "Super Simple Marketing | Boutique Marketing Agency, Gardena CA",
   description:
-    "Ed Oyama helps small businesses, churches and nonprofits pick their next marketing move and get it done: video shoots, newsletters, Google listings and reviews. Gardena, California.",
+    "Ed Oyama's boutique marketing agency in Gardena, California. Websites, social, video and Google for small businesses, churches and nonprofits.",
   authors: [{ name: "Ed Oyama" }],
   openGraph: {
-    title: "Super Simple Marketing | Marketing Coach + Content, Gardena CA",
+    title: "Super Simple Marketing | Boutique Marketing Agency, Gardena CA",
     description:
-      "Ed Oyama helps small businesses, churches and nonprofits pick their next marketing move and get it done: video shoots, newsletters, Google listings and reviews. Gardena, California.",
+      "Ed Oyama's boutique marketing agency in Gardena, California. Websites, social, video and Google for small businesses, churches and nonprofits.",
     type: "website",
     images: ["/images/ed-headshot.jpeg"],
   },

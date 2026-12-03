@@ -430,7 +430,8 @@ function LongVersion() {
           Simple marketing for South Bay small businesses
         </h2>
         <p className="font-chunky text-ink/85 text-[18px] md:text-[20px] leading-[1.6]">
-          I run Super Simple Marketing out of Gardena. I help small business
+          I run Super Simple Marketing, a boutique marketing agency in Gardena.
+          I help small business
           owners across the South Bay, especially the ones running it solo with
           a few good subcontractors, say what they do so the right customers
           call. Start with a free 15-minute call or the live workshop.

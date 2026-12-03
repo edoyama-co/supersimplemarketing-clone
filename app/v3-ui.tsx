@@ -121,7 +121,7 @@ export function Footer() {
             </span>
           </div>
           <p className="font-chunky text-[18px] md:text-[20px] text-ssm-cream/90 max-w-[460px]">
-            A small marketing agency in Gardena, California. Websites, social
+            A boutique marketing agency in Gardena, California. Websites, social
             and video for small businesses, churches and nonprofits.
           </p>
         </div>
