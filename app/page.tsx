@@ -453,7 +453,7 @@ function Value() {
       <div className={wrap}>
         <div className="bg-ssm-yellow text-ink rounded-[28px] px-6 py-10 md:px-12 md:py-14">
         <h2 className="font-chunky! font-black text-ink text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 text-center">
-          Marketing doesn&apos;t have to be this way:
+          There&apos;s a better way to market:
         </h2>
         <div className="grid md:grid-cols-3 gap-7 md:gap-10">
           {wins.map((w) => (
