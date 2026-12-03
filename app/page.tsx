@@ -217,10 +217,9 @@ function HowItWorks() {
    ABOUT + PROOF
    ============================================================ */
 function AboutSection() {
-  const proof = [
-    { num: "300+", label: "readers on What's New Torrance, my local newsletter" },
-    { num: "60", label: "churches in Ohio I help with websites, Google and video" },
-    { num: "Top 3", label: "on Google for a home dog groomer, in under two months" },
+  const quotes = [
+    "Ed is great at making marketing simple! ... He makes marketing not so scary for this business owner who hates marketing haha.",
+    "I've learned more from Ed in two coaching calls than I ever did by watching countless YouTube videos.",
   ];
   return (
     <section id="about" className="py-14 md:py-20 scroll-mt-24">
@@ -252,17 +251,22 @@ function AboutSection() {
           <h2 className="font-chunky! font-black text-ink text-[40px] md:text-[56px] leading-[1] tracking-[-0.03em] mb-6">
             I keep it simple.
           </h2>
-          <p className="font-chunky text-ink/85 text-[19px] md:text-[21px] leading-[1.45] mb-10 max-w-[30ch]">
-            Marketing gets technical fast. Simple is what gets done.
+          <p className="font-chunky text-ink/85 text-[19px] md:text-[21px] leading-[1.5] mb-8 max-w-[38ch]">
+            When you run the whole business yourself, marketing feels like one
+            more technical thing you don&apos;t have time to learn. I&apos;ve
+            run mine solo for five years, so I get it. Simple is what gets done.
           </p>
-          <dl className="space-y-6 mb-10">
-            {proof.map((p) => (
-              <div key={p.num} className="flex items-center gap-5">
-                <dt className="font-chunky! font-black text-ssm-orange text-[32px] md:text-[40px] leading-none tracking-[-0.02em] w-[96px] md:w-[130px] shrink-0">{p.num}</dt>
-                <dd className="font-chunky text-ink/85 text-[17px] md:text-[19px] leading-[1.35] max-w-[34ch]">{p.label}</dd>
-              </div>
+          <p className="font-chunky font-extrabold text-ink text-[17px] md:text-[18px] mb-4">
+            <span className="text-ssm-orange tracking-[0.1em]" aria-hidden="true">★★★★★</span>{" "}
+            5.0 on Google from 49 reviews
+          </p>
+          <div className="space-y-4 mb-10">
+            {quotes.map((q) => (
+              <blockquote key={q} className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.45] pl-5 border-l-[6px] border-ssm-orange">
+                &ldquo;{q}&rdquo;
+              </blockquote>
             ))}
-          </dl>
+          </div>
           <OrangeButton />
         </div>
       </div>
