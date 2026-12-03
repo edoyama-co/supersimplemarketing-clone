@@ -129,7 +129,7 @@ function LogoStrip() {
       {logos.map((l) => (
         <li key={l.src} className="px-7 md:px-10 flex items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={l.src} alt={hidden ? "" : l.alt} width={l.w} height={l.h} style={{ width: l.w, height: l.h }} className="opacity-70 max-w-none" loading="lazy" />
+          <img src={l.src} alt={hidden ? "" : l.alt} width={l.w} height={l.h} style={{ width: l.w, height: l.h }} className="max-w-none" decoding="async" draggable={false} />
         </li>
       ))}
     </ul>
@@ -137,10 +137,13 @@ function LogoStrip() {
   return (
     <section className="pb-14 md:pb-20">
       <style>{`
-        @keyframes ssm-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .ssm-marquee { animation: ssm-marquee 90s linear infinite; }
+        @keyframes ssm-marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+        .ssm-marquee { animation: ssm-marquee 90s linear infinite; will-change: transform; backface-visibility: hidden; opacity: .7; }
         .ssm-marquee-wrap:hover .ssm-marquee { animation-play-state: paused; }
-        .ssm-marquee-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .ssm-marquee-wrap { position: relative; }
+        .ssm-marquee-wrap::before, .ssm-marquee-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 8%; z-index: 1; pointer-events: none; }
+        .ssm-marquee-wrap::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+        .ssm-marquee-wrap::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
         @media (prefers-reduced-motion: reduce) { .ssm-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } .ssm-marquee > ul:last-child { display: none; } }
       `}</style>
       <div className={wrap}>
