@@ -461,15 +461,15 @@ function LongVersion() {
    ============================================================ */
 function Value() {
   const wins = [
-    { dot: "bg-ssm-orange", head: "Know what to say.", body: "One clear line about what you do, in words your customers get." },
-    { dot: "bg-ssm-yellow", head: "Say it where it counts.", body: "Your website, socials and Google listing all saying the same thing." },
-    { dot: "bg-ssm-sky", head: "Say it to the right people.", body: "The customers you actually want, not everyone at once." },
+    { dot: "bg-ssm-orange", head: "Done this week.", body: "Small, fixed-price jobs. No long contract, no six-month project." },
+    { dot: "bg-ssm-yellow", head: "Sounds like you.", body: "Your words and your customers' words, not marketing-speak." },
+    { dot: "bg-ssm-sky", head: "Simple to keep up.", body: "Nothing you need a marketing team to run once I hand it back." },
   ];
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
         <h2 className="font-chunky! font-black text-ink text-[34px] md:text-[48px] leading-[1] tracking-[-0.03em] mb-8 md:mb-10">
-          Fix the message, and the rest gets easier.
+          Small, simple, and it sounds like you.
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {wins.map((w) => (
