@@ -412,7 +412,7 @@ function Stakes() {
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
-        <div className="relative bg-white text-ink rounded-[28px] px-6 py-10 md:px-12 md:py-14">
+        <div className="relative bg-ssm-sky text-ink rounded-[28px] px-6 py-10 md:px-12 md:py-14">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 max-w-[24ch] mx-auto text-center">
             Here&apos;s three reasons your marketing isn&apos;t working:
@@ -424,7 +424,7 @@ function Stakes() {
               </li>
             ))}
           </ul>
-          <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ssm-orange max-w-[24ch] mx-auto text-center">
+          <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ink max-w-[24ch] mx-auto text-center">
             And it feels like a waste of time and money, so you back off.
           </p>
           </div>
@@ -558,10 +558,10 @@ export default function Home() {
       <Backdrop />
       <Nav />
       <Hero />
+      <LogoStrip />
       <Stakes />
       <Value />
       <AboutSection />
-      <LogoStrip />
       <HowItWorks />
       <Offers />
       <Workshop />
