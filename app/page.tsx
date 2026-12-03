@@ -483,16 +483,16 @@ function Point({ marker, head, body, center = false }: { marker: React.ReactNode
    ============================================================ */
 function Value() {
   const wins = [
-    { dot: "bg-ssm-orange", head: "Done this week.", body: "Small, fixed-price jobs. No long contract, no six-month project." },
-    { dot: "bg-white", head: "Sounds like you.", body: "Your words and your customers' words, not marketing-speak." },
-    { dot: "bg-ssm-sky", head: "Simple to keep up.", body: "Nothing you need a marketing team to run once I hand it back." },
+    { dot: "bg-ssm-orange", head: "You know what to say.", body: "One clear line about what you do. Customers get it right away and repeat it to their friends." },
+    { dot: "bg-white", head: "You show up where they look.", body: "Your website, Google and socials all say the same thing, so new people find you without you chasing them." },
+    { dot: "bg-ssm-sky", head: "The right people call.", body: "Customers who fit, already sold on you, asking when you can start." },
   ];
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
         <div className="bg-ssm-yellow text-ink rounded-[28px] px-6 py-10 md:px-12 md:py-14">
         <h2 className="font-chunky! font-black text-ink text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 text-center">
-          There&apos;s a better way to market:
+          Here&apos;s what it looks like when your marketing works:
         </h2>
         <div className="grid md:grid-cols-3 gap-7 md:gap-10">
           {wins.map((w) => (
