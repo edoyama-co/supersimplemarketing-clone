@@ -69,16 +69,15 @@ export function LogoMark({ className = "" }: { className?: string }) {
           82%{transform:scaleY(1.07)}
           100%{transform:scaleY(1)}}
         @keyframes ssmShake{
-          0%{transform:scale(1) rotate(0);animation-timing-function:cubic-bezier(.4,0,.6,1)}
-          18%{transform:scale(.88) rotate(0);animation-timing-function:cubic-bezier(.3,0,.2,1)}
-          40%{transform:scale(1.12) rotate(-6deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
-          52%{transform:scale(.97) rotate(5deg)}
-          64%{transform:scale(1.04) rotate(-3deg)}
-          76%{transform:scale(.99) rotate(1.5deg)}
-          88%{transform:scale(1.01) rotate(-.5deg)}
+          0%{transform:scale(1) rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+          24%{transform:scale(.88) rotate(-14deg);animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+          40%{transform:scale(1.12) rotate(5deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+          54%{transform:scale(.97) rotate(-3deg)}
+          68%{transform:scale(1.03) rotate(1.5deg)}
+          82%{transform:scale(.995) rotate(-.5deg)}
           100%{transform:scale(1) rotate(0)}}
-        @keyframes ssmLines{0%,36%{opacity:0;transform:scale(.92)}42%{opacity:1}54%{opacity:1;transform:scale(1.05)}64%,100%{opacity:0;transform:scale(1.08)}}
-        @keyframes ssmDraw{0%,36%{stroke-dashoffset:1}46%,100%{stroke-dashoffset:0}}
+        @keyframes ssmLines{0%,46%{opacity:0;transform:scale(.92)}52%{opacity:1}78%{opacity:1;transform:scale(1.06)}90%,100%{opacity:0;transform:scale(1.09)}}
+        @keyframes ssmDraw{0%,46%{stroke-dashoffset:1}56%,100%{stroke-dashoffset:0}}
         @keyframes ssmNub-suck{
           0%{transform:scaleY(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
           28%{transform:scaleY(1.16);animation-timing-function:cubic-bezier(.6,0,.85,.3)}
