@@ -3,7 +3,6 @@ import Link from "next/link";
 import { OFFERS } from "./offers-data";
 import {
   BOOKING_URL,
-  WORKSHOP_URL,
   wrap,
   OrangeButton,
   OutlineButton,
@@ -58,41 +57,6 @@ function Hero() {
             height={305}
             className="absolute -top-12 right-2 md:-top-16 md:right-6 w-[84px] md:w-[124px] h-auto -rotate-6"
           />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================================================
-   WORKSHOP (Dec 21)
-   ============================================================ */
-function Workshop() {
-  return (
-    <section className="pb-14 md:pb-20">
-      <div className={wrap}>
-        <div className="bg-ssm-yellow rounded-[28px] px-6 py-7 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6">
-          <div className="flex-1">
-            <p className="font-chunky! font-bold text-ink/75 text-[14px] md:text-[16px] uppercase tracking-[0.12em] mb-2">
-              Live workshop · Mon, Dec 21 · 6:30 PM · Gardena
-            </p>
-            <h2 className="font-chunky! font-black text-ink text-[30px] md:text-[42px] leading-[1] tracking-[-0.025em] mb-3">
-              Messaging That Makes Money
-            </h2>
-            <p className="font-chunky text-ink text-[17px] md:text-[20px] leading-[1.4] max-w-[680px]">
-              You don&apos;t have a marketing problem. You have a messaging
-              problem. In 90 minutes at The LAB, you&apos;ll work out who your
-              best customers are and what to say to them. $97.
-            </p>
-          </div>
-          <Link
-            href={WORKSHOP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start md:self-center inline-block bg-ink hover:bg-black text-ssm-cream font-chunky! font-extrabold text-[17px] md:text-[20px] px-7 py-4 rounded-full transition-colors"
-          >
-            Save my seat
-          </Link>
         </div>
       </div>
     </section>
@@ -165,7 +129,7 @@ function HowItWorks() {
       w: 170,
       h: 148,
       heading: "1. Fix your message",
-      desc: "Say what you do in one line a customer gets right away. Start at my live workshop, or on a free 15-minute call.",
+      desc: "Say what you do in one line a customer gets right away. Start on a free 15-minute call.",
     },
     {
       img: "/images/v3/step-2.png",
@@ -445,7 +409,7 @@ function LongVersion() {
           I help small business
           owners across the South Bay, especially the ones running it solo with
           a few good subcontractors, say what they do so the right customers
-          call. Start with a free 15-minute call or the live workshop.
+          call. Start with a free 15-minute call.
         </p>
       </div>
     </section>
@@ -560,7 +524,6 @@ export default function Home() {
       <LogosBar />
       <Offers />
       <HowItWorks />
-      <Workshop />
       <CtaSection />
       <LongVersion />
       <Footer />
