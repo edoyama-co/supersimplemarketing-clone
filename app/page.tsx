@@ -117,7 +117,7 @@ function LogoStrip() {
     { src: "/images/logos/abaie.png", alt: "Asian Business Association Inland Empire", w: 81, h: 78 },
     { src: "/images/logos/exit-hours.png", alt: "Exit Hours", w: 136, h: 47 },
     { src: "/images/logos/pvpar.png", alt: "Palos Verdes Peninsula Association of Realtors", w: 144, h: 44 },
-    { src: "/images/logos/crossfit-provoke.png", alt: "CrossFit Provoke", w: 86, h: 75 },
+    { src: "/images/logos/crossfit-provoke.png", alt: "CrossFit Provoke", w: 92, h: 79 },
     { src: "/images/logos/bhhs.png", alt: "Berkshire Hathaway HomeServices", w: 127, h: 50 },
     { src: "/images/logos/top-tyr.png", alt: "Top Tyr Training", w: 111, h: 57 },
     { src: "/images/logos/centenary.png", alt: "Centenary United Methodist Church", w: 161, h: 40 },
