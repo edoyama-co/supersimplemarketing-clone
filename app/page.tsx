@@ -218,18 +218,9 @@ function HowItWorks() {
    ============================================================ */
 function AboutSection() {
   const proof = [
-    {
-      lead: "I run my own newsletter, What's New Torrance.",
-      rest: "I started it this fall. It has over 300 readers, plus a Santa Float map families use to find the sleigh.",
-    },
-    {
-      lead: "I serve about 60 churches in Ohio",
-      rest: "with websites, Google and video, so a newcomer can see what Sunday looks like before they walk in.",
-    },
-    {
-      lead: "A home dog groomer",
-      rest: "in Rancho Santa Margarita went to the top 3 on Google in under two months, and she's still there.",
-    },
+    { num: "300+", label: "readers on What's New Torrance, my local newsletter" },
+    { num: "60", label: "churches in Ohio I help with websites, Google and video" },
+    { num: "Top 3", label: "on Google for a home dog groomer, in under two months" },
   ];
   return (
     <section id="about" className="py-14 md:py-20 scroll-mt-24">
@@ -255,38 +246,23 @@ function AboutSection() {
             <p className="font-chunky text-ink/80 text-[17px]">
               Agency Founder, Los Angeles, CA
             </p>
-            <p className="font-chunky text-ink/70 text-[15px] mt-1">
-              Certified Business Made Simple Coach · Small Business Flight Plan
-              Certified Coach
-            </p>
           </div>
         </div>
         <div>
-          <h2 className="font-chunky! font-black text-ink text-[40px] md:text-[56px] leading-[1] tracking-[-0.03em] mb-8">
-            I&apos;ve been where you are.
+          <h2 className="font-chunky! font-black text-ink text-[40px] md:text-[56px] leading-[1] tracking-[-0.03em] mb-6">
+            I keep it simple.
           </h2>
-          <p className="font-chunky text-ink/85 text-[19px] md:text-[21px] leading-[1.45] mb-6">
-            Marketing can feel technical and a little overwhelming. I keep it
-            simple, because simple is what gets done. And I do this work every
-            month, for real businesses:
+          <p className="font-chunky text-ink/85 text-[19px] md:text-[21px] leading-[1.45] mb-10 max-w-[30ch]">
+            Marketing gets technical fast. Simple is what gets done.
           </p>
-          <div className="space-y-5 mb-8">
+          <dl className="space-y-6 mb-10">
             {proof.map((p) => (
-              <p
-                key={p.lead}
-                className="font-chunky text-ink text-[19px] md:text-[21px] leading-[1.45] pl-5 border-l-[6px] border-ssm-orange"
-              >
-                <strong className="font-extrabold">{p.lead}</strong> {p.rest}
-              </p>
+              <div key={p.num} className="flex items-center gap-5">
+                <dt className="font-chunky! font-black text-ssm-orange text-[32px] md:text-[40px] leading-none tracking-[-0.02em] w-[96px] md:w-[130px] shrink-0">{p.num}</dt>
+                <dd className="font-chunky text-ink/85 text-[17px] md:text-[19px] leading-[1.35] max-w-[34ch]">{p.label}</dd>
+              </div>
             ))}
-          </div>
-          <p className="font-chunky text-ink/80 text-[17px] md:text-[18px] leading-[1.45] mb-8">
-            My business coaching lives at{" "}
-            <Link href="https://edoyama.com" className="underline decoration-2 underline-offset-2 hover:text-ssm-orange">
-              edoyama.com
-            </Link>
-            . This site is where I do the marketing work with you.
-          </p>
+          </dl>
           <OrangeButton />
         </div>
       </div>
@@ -397,19 +373,19 @@ function Stakes() {
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
-        <div className="relative bg-white text-ink rounded-[28px] px-6 py-9 md:px-12 md:py-12">
+        <div className="relative bg-white text-ink rounded-[32px] px-7 py-14 md:px-16 md:py-24 text-center">
           <div className="relative">
-          <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
+          <h2 className="font-chunky! font-black text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-16 max-w-[24ch] mx-auto">
             Here are three reasons you&apos;re not marketing your business:
           </h2>
-          <ul className="grid md:grid-cols-3 gap-7 md:gap-10 mb-9">
+          <ul className="grid md:grid-cols-3 gap-12 md:gap-14 mb-12 md:mb-16 max-w-[1000px] mx-auto">
             {gaps.map((g) => (
               <li key={g.head}>
-                <Point marker={<span className="text-ssm-orange text-[30px] font-black leading-none" aria-hidden="true">✕</span>} head={g.head} body={g.body} />
+                <Point center marker={<span className="text-ssm-orange text-[34px] font-black leading-none" aria-hidden="true">✕</span>} head={g.head} body={g.body} />
               </li>
             ))}
           </ul>
-          <p className="font-chunky font-extrabold text-[22px] md:text-[26px] text-ssm-orange">
+          <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ssm-orange max-w-[24ch] mx-auto">
             And it feels like a waste of time and money, so you back off.
           </p>
           </div>
@@ -442,7 +418,16 @@ function LongVersion() {
 }
 
 /* One point in a three-up list: marker on the left, text lined up beside it */
-function Point({ marker, head, body }: { marker: React.ReactNode; head: string; body: string }) {
+function Point({ marker, head, body, center = false }: { marker: React.ReactNode; head: string; body: string; center?: boolean }) {
+  if (center) {
+    return (
+      <div className="flex flex-col items-center text-center">
+        <div className="mb-4">{marker}</div>
+        <h3 className="font-chunky! font-extrabold text-ink text-[24px] md:text-[26px] leading-[1.15] tracking-[-0.01em] mb-3">{head}</h3>
+        <p className="font-chunky text-ink/70 text-[18px] md:text-[19px] leading-[1.5] max-w-[28ch]">{body}</p>
+      </div>
+    );
+  }
   return (
     <div className="flex gap-4 items-start">
       <div className="w-8 shrink-0 flex justify-center pt-1">{marker}</div>
