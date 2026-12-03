@@ -136,9 +136,16 @@ function LogoStrip() {
   );
   return (
     <section className="pb-14 md:pb-20">
+      <style>{`
+        @keyframes ssm-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .ssm-marquee { animation: ssm-marquee 90s linear infinite; }
+        .ssm-marquee-wrap:hover .ssm-marquee { animation-play-state: paused; }
+        .ssm-marquee-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        @media (prefers-reduced-motion: reduce) { .ssm-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } .ssm-marquee > ul:last-child { display: none; } }
+      `}</style>
       <div className={wrap}>
         <p className="font-chunky! font-bold text-ink/70 text-[15px] md:text-[17px] uppercase tracking-[0.1em] text-center mb-5">
-          Places I&apos;ve worked with and spoken at (logo version)
+          Places I&apos;ve worked with and spoken at
         </p>
         <div className="bg-white rounded-[28px] overflow-hidden py-7 md:py-9">
           <div className="ssm-marquee-wrap overflow-hidden">
@@ -333,69 +340,6 @@ function AboutSection() {
 /* ============================================================
    LOGOS BAR
    ============================================================ */
-function LogosBar() {
-  // Every name set in the same type, so a tiny logo and a huge one carry equal weight.
-  // Swap in real logo files later if Ed sends them (same height, one color).
-  const names = [
-    "Kiwanis International",
-    "North Central Ohio Church of the Nazarene",
-    "UCLA Career Center",
-    "Biola University",
-    "Palos Verdes Library District",
-    "North High School",
-    "Rotary Club of Los Alamitos",
-    "Vistage",
-    "Palos Verdes Peninsula Chamber of Commerce",
-    "The Lab",
-    "Bravecore",
-    "zDen",
-    "Asian Business Association Inland Empire",
-    "Exit Hours",
-    "Palos Verdes Peninsula Association of Realtors",
-    "CrossFit Provoke",
-    "Berkshire Hathaway HomeServices",
-    "Top Tyr Training",
-    "Centenary United Methodist Church",
-    "Build Change Impact",
-    "Stroll Magazine",
-  ];
-  const dots = ["bg-ssm-orange", "bg-ssm-yellow", "bg-ssm-sky"];
-  const row = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {names.map((n, i) => (
-        <li key={n} className="flex items-center">
-          <span className="font-chunky! font-extrabold text-ink/75 text-[20px] md:text-[26px] whitespace-nowrap px-5 md:px-7">{n}</span>
-          <span className={`block w-2.5 h-2.5 rounded-full ${dots[i % 3]}`} aria-hidden="true" />
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <section className="pb-14 md:pb-20">
-      <style>{`
-        @keyframes ssm-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .ssm-marquee { animation: ssm-marquee 90s linear infinite; }
-        .ssm-marquee-wrap:hover .ssm-marquee { animation-play-state: paused; }
-        .ssm-marquee-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-        @media (prefers-reduced-motion: reduce) { .ssm-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } .ssm-marquee > ul:last-child { display: none; } }
-      `}</style>
-      <div className={wrap}>
-        <p className="font-chunky! font-bold text-ink/70 text-[15px] md:text-[17px] uppercase tracking-[0.1em] text-center mb-5">
-          Places I&apos;ve worked with and spoken at
-        </p>
-        <div className="bg-white rounded-[28px] overflow-hidden py-6 md:py-8">
-          <div className="ssm-marquee-wrap overflow-hidden">
-          <div className="ssm-marquee flex w-max">
-            {row(false)}
-            {row(true)}
-          </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ============================================================
    CHURCHES + CLOSING CTA
    ============================================================ */
@@ -614,7 +558,6 @@ export default function Home() {
       <Stakes />
       <Value />
       <AboutSection />
-      <LogosBar />
       <LogoStrip />
       <HowItWorks />
       <Offers />
