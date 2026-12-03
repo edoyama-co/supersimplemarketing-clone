@@ -283,6 +283,7 @@ function LogosBar() {
   // Swap in real logo files later if Ed sends them (same height, one color).
   const names = [
     "Kiwanis International",
+    "North Central Ohio Church of the Nazarene",
     "UCLA Career Center",
     "Palos Verdes Library District",
     "North High School",
