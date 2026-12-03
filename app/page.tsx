@@ -241,7 +241,7 @@ function HowItWorks() {
       w: 394,
       h: 480,
       heading: "3. Fine-tune and grow",
-      desc: "We watch your stats closely, find the little tweaks that make a big difference, and keep your marketing running while you run your business.",
+      desc: "We find the little tweaks that make a big difference, and keep your marketing running while you run your business.",
     },
   ];
   return (
