@@ -350,15 +350,14 @@ function CtaSection() {
       <div className={`${wrap} grid md:grid-cols-2 gap-5 md:gap-6`}>
         <div className="bg-ssm-sky rounded-[28px] p-7 md:p-10">
           <h2 className="font-chunky! font-black text-ink text-[32px] md:text-[42px] leading-[1] tracking-[-0.025em] mb-5">
-            Churches and nonprofits
+            Marketing for Good
           </h2>
           <p className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.5] mb-4">
-            I&apos;ll tell you what the work normally costs. Then you pay what
-            you want. If I have room, I&apos;ll take the job.
+            Once a month, I pick one nonprofit or church to work with at a very
+            special price: pay what you want.
           </p>
-          <p className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.5]">
-            Someone coming back to church after years away will google you
-            first. I help make sure what they find feels like a welcome.
+          <p className="font-chunky font-bold text-ink text-[18px] md:text-[20px] leading-[1.5]">
+            One spot a month. Tell me about yours.
           </p>
         </div>
         <div className="bg-ssm-orange rounded-[28px] p-7 md:p-10 text-white">
