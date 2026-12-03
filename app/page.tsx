@@ -400,7 +400,7 @@ function Stakes() {
         <div className="relative bg-white text-ink rounded-[28px] px-6 py-9 md:px-12 md:py-12">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
-            Here are three reasons you might not market your business:
+            Here are three reasons you&apos;re not marketing your business:
           </h2>
           <ul className="grid md:grid-cols-3 gap-7 md:gap-10 mb-9">
             {gaps.map((g) => (
