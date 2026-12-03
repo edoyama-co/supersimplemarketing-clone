@@ -356,8 +356,12 @@ function CtaSection() {
             Once a month, I pick one nonprofit or church to work with at a very
             special price: pay what you want.
           </p>
+          <p className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.5] mb-4">
+            It&apos;s one project we can finish that month, like a website
+            refresh or a Google listing cleanup, with a clear end date.
+          </p>
           <p className="font-chunky font-bold text-ink text-[18px] md:text-[20px] leading-[1.5]">
-            One spot a month. Tell me about yours.
+            One spot a month, and they book a few months out. Tell me about yours.
           </p>
         </div>
         <div className="bg-ssm-orange rounded-[28px] p-7 md:p-10 text-white">
