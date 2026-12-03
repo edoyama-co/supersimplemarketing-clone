@@ -253,7 +253,7 @@ function AboutSection() {
               Ed Oyama
             </p>
             <p className="font-chunky text-ink/80 text-[17px]">
-              Marketing Coach, Gardena, California
+              Agency Founder, Los Angeles, CA
             </p>
             <p className="font-chunky text-ink/70 text-[15px] mt-1">
               Certified Business Made Simple Coach · Small Business Flight Plan
