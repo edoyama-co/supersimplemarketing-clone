@@ -28,9 +28,8 @@ function Hero() {
             Marketing that simply works.
           </h1>
           <p className="font-chunky! font-medium text-ink/85 text-[20px] md:text-[24px] leading-[1.35] mb-8 max-w-[560px]">
-            I help small business owners find the easiest next marketing move
-            that will bring them the most new business, and I help them make it
-            happen!
+            I help small business owners make the easiest next marketing move
+            that will bring them the most new business!
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <OrangeButton />
@@ -412,7 +411,7 @@ function Stakes() {
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
-        <div className="relative bg-ssm-sky text-ink rounded-[28px] px-6 py-10 md:px-12 md:py-14">
+        <div className="relative bg-navy text-white rounded-[28px] px-6 py-10 md:px-12 md:py-14">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[32px] md:text-[48px] leading-[1.04] tracking-[-0.025em] mb-12 md:mb-14 max-w-[24ch] mx-auto text-center">
             Here&apos;s three reasons your marketing isn&apos;t working:
@@ -420,11 +419,11 @@ function Stakes() {
           <ul className="grid md:grid-cols-3 gap-7 md:gap-10 mb-12 md:mb-14">
             {gaps.map((g) => (
               <li key={g.head}>
-                <Point marker={<span className="text-ssm-orange text-[30px] font-black leading-none" aria-hidden="true">✕</span>} head={g.head} body={g.body} />
+                <Point marker={<span className="text-ssm-orange text-[30px] font-black leading-none" aria-hidden="true">✕</span>} head={g.head} body={g.body} dark />
               </li>
             ))}
           </ul>
-          <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ink max-w-[24ch] mx-auto text-center">
+          <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ssm-orange max-w-[24ch] mx-auto text-center">
             And it feels like a waste of time and money, so you back off.
           </p>
           </div>
@@ -457,7 +456,7 @@ function LongVersion() {
 }
 
 /* One point in a three-up list: marker on the left, text lined up beside it */
-function Point({ marker, head, body, center = false }: { marker: React.ReactNode; head: string; body: string; center?: boolean }) {
+function Point({ marker, head, body, center = false, dark = false }: { marker: React.ReactNode; head: string; body: string; center?: boolean; dark?: boolean }) {
   if (center) {
     return (
       <div className="flex flex-col items-center text-center">
@@ -471,8 +470,8 @@ function Point({ marker, head, body, center = false }: { marker: React.ReactNode
     <div className="flex gap-4 items-start">
       <div className="w-8 shrink-0 flex justify-center pt-1">{marker}</div>
       <div>
-        <h3 className="font-chunky! font-extrabold text-ink text-[24px] md:text-[28px] leading-[1.12] tracking-[-0.01em] mb-2">{head}</h3>
-        <p className="font-chunky text-ink/75 text-[18px] md:text-[20px] leading-[1.45]">{body}</p>
+        <h3 className={`font-chunky! font-extrabold ${dark ? "text-white" : "text-ink"} text-[24px] md:text-[28px] leading-[1.12] tracking-[-0.01em] mb-2`}>{head}</h3>
+        <p className={`font-chunky ${dark ? "text-white/80" : "text-ink/75"} text-[18px] md:text-[20px] leading-[1.45]`}>{body}</p>
       </div>
     </div>
   );
