@@ -219,20 +219,20 @@ function HowItWorks() {
     {
       img: "/images/v3/step-1.png",
       w: 480,
-      h: 416,
+      h: 423,
       heading: "1. Fix your message",
       desc: "Say what you do in one line a customer gets right away. Start at my live workshop, or on a free 15-minute call.",
     },
     {
       img: "/images/v3/step-2.png",
       w: 480,
-      h: 414,
+      h: 419,
       heading: "2. Put it to work",
       desc: "One tune-up, done this week: your homepage, your socials, or an hour of video.",
     },
     {
       img: "/images/v3/step-3.png",
-      w: 384,
+      w: 394,
       h: 480,
       heading: "3. Keep going, if it fits",
       desc: "I take on a handful of ongoing clients: weekly content, website and Google care, or marketing coaching. If we're a fit, we talk about what's next.",
