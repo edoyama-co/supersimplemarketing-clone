@@ -104,7 +104,7 @@ function LogoStrip() {
   const logos = [
     { src: "/images/logos/kiwanis.png", alt: "Kiwanis International", w: 188, h: 34 },
     { src: "/images/logos/nco.png", alt: "North Central Ohio Church of the Nazarene", w: 240, h: 28 },
-    { src: "/images/logos/ucla.png", alt: "UCLA Career Center", w: 140, h: 46 },
+    { src: "/images/logos/ucla.png", alt: "UCLA Career Center", w: 230, h: 27 },
     { src: "/images/logos/biola.png", alt: "Biola University", w: 139, h: 46 },
     { src: "/images/logos/pvld.png", alt: "Palos Verdes Library District", w: 159, h: 40 },
     { src: "/images/logos/north-high.png", alt: "North High School", w: 165, h: 39 },
