@@ -426,7 +426,7 @@ function Stakes() {
           <p className="font-chunky font-extrabold text-[22px] md:text-[28px] leading-[1.3] text-ssm-orange max-w-[24ch] mx-auto text-center">
             And since it feels like a waste of time and money, you back off.
           </p>
-          <p className="font-chunky! font-black text-white text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.015em] max-w-[26ch] mx-auto text-center mt-6 md:mt-8 text-balance">
+          <p className="font-chunky! font-black text-white text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.015em] max-w-[30ch] mx-auto text-center mt-6 md:mt-8 text-balance">
             <span className="block">You&apos;re not too busy for marketing.</span>
             <span className="block">You&apos;re too busy for crappy marketing.</span>
           </p>
