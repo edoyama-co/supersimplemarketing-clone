@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Lato, Figtree } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -46,6 +47,17 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col font-body text-navy">
         {children}
+        {/* GA4: supersimplemarketing.net, property 567039936 (Super Simple Marketing account) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-8PJ8L3SC35"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8PJ8L3SC35');`}
+        </Script>
       </body>
     </html>
   );
