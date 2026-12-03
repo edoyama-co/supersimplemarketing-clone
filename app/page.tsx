@@ -138,7 +138,6 @@ function LogoStrip() {
       <style>{`
         @keyframes ssm-marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
         .ssm-marquee { animation: ssm-marquee 90s linear infinite; will-change: transform; backface-visibility: hidden; opacity: .7; }
-        .ssm-marquee-wrap:hover .ssm-marquee { animation-play-state: paused; }
         .ssm-marquee-wrap { position: relative; }
         .ssm-marquee-wrap::before, .ssm-marquee-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 8%; z-index: 1; pointer-events: none; }
         .ssm-marquee-wrap::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
