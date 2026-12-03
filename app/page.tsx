@@ -52,11 +52,11 @@ function Hero() {
             priority
           />
           <Image
-            src="/images/v3/mascot.png"
+            src="/images/v3/step-1.png"
             alt=""
-            width={294}
-            height={305}
-            className="absolute -bottom-8 -left-4 md:-bottom-12 md:-left-10 w-[92px] md:w-[136px] h-auto rotate-[-8deg]"
+            width={480}
+            height={423}
+            className="absolute -bottom-8 -left-4 md:-bottom-12 md:-left-10 w-[110px] md:w-[170px] h-auto rotate-[-6deg]"
           />
         </div>
       </div>
