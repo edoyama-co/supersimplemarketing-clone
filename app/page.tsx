@@ -374,6 +374,54 @@ function CtaSection() {
 /* ============================================================
    STAKES
    ============================================================ */
+/* Faint whiteboard sketch behind the problem section: a page wireframe,
+   a phone, a speech bubble, a question mark, arrows. Pure CSS motion. */
+function Whiteboard() {
+  const paths: [string, number][] = [
+    // page wireframe, top right
+    ["M905 40 H1150 Q1160 40 1160 50 V185 Q1160 195 1150 195 H905 Q895 195 895 185 V50 Q895 40 905 40 Z", 0],
+    ["M895 68 H1160", 0.4],
+    ["M915 95 H1060 M915 118 H1120 M915 141 H1010", 0.8],
+    ["M915 160 H995 V180 H915 Z", 1.2],
+    // circled question mark
+    ["M775 38 a30 30 0 1 0 0.1 0", 1.6],
+    ["M763 47 q2 -13 13 -13 q13 0 12 12 q-1 8 -11 12 v8 M777 78 v1", 2],
+    // speech bubble, bottom left
+    ["M60 330 q0 -40 60 -40 h70 q60 0 60 40 q0 40 -60 40 h-60 l-35 26 l8 -28 q-43 -4 -43 -38 z", 2.4],
+    // arrow from bubble to the phone
+    ["M270 345 C 480 420, 760 410, 1010 330", 3],
+    ["M990 318 L1012 330 L992 347", 3.6],
+    // phone wireframe, bottom right
+    ["M1040 250 h70 q10 0 10 10 v120 q0 10 -10 10 h-70 q-10 0 -10 -10 v-120 q0 -10 10 -10 z M1062 270 h26", 3.9],
+    // underline squiggle under the heading area
+    ["M60 140 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0", 4.4],
+  ];
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      viewBox="0 0 1200 420"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <style>{`
+        .wb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw 10s ease-in-out infinite; }
+        @keyframes wb-draw {
+          0% { stroke-dashoffset: 1; opacity: 1; }
+          30% { stroke-dashoffset: 0; opacity: 1; }
+          85% { stroke-dashoffset: 0; opacity: 1; }
+          100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { .wb-line { animation: none; stroke-dashoffset: 0; } }
+      `}</style>
+      <g fill="none" stroke="#111" strokeOpacity="0.13" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        {paths.map(([d, delay]) => (
+          <path key={d} d={d} pathLength={1} className="wb-line" style={{ animationDelay: `${delay}s` }} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 function Stakes() {
   const gaps = [
     {
@@ -392,7 +440,9 @@ function Stakes() {
   return (
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
-        <div className="bg-ink text-ssm-cream rounded-[28px] px-6 py-9 md:px-12 md:py-12">
+        <div className="relative overflow-hidden bg-white text-ink rounded-[28px] px-6 py-9 md:px-12 md:py-12 border-[3px] border-ink">
+          <Whiteboard />
+          <div className="relative">
           <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
             If you&apos;re not marketing your business, it comes down to one
             thing:
@@ -404,13 +454,14 @@ function Stakes() {
                   <span className="text-ssm-orange mr-2" aria-hidden="true">✕</span>
                   {g.head}
                 </p>
-                <p className="text-ssm-cream/80 text-[17px] md:text-[18px] leading-[1.45]">{g.body}</p>
+                <p className="text-ink/75 text-[17px] md:text-[18px] leading-[1.45]">{g.body}</p>
               </li>
             ))}
           </ul>
-          <p className="font-chunky font-extrabold text-[22px] md:text-[26px] text-ssm-yellow">
+          <p className="font-chunky font-extrabold text-[22px] md:text-[26px] text-ssm-orange">
             That&apos;s a message problem, and it&apos;s the easiest part to fix.
           </p>
+          </div>
         </div>
       </div>
     </section>
