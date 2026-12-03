@@ -33,7 +33,7 @@ function Hero() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <OrangeButton />
-            <OutlineButton href="#offers">See the tune-ups</OutlineButton>
+            <OutlineButton href="#services">See the tune-ups</OutlineButton>
           </div>
         </div>
 
@@ -104,7 +104,7 @@ function Workshop() {
 function Offers() {
   const offers = OFFERS.filter((o) => o.homepage);
   return (
-    <section id="offers" className="pb-14 md:pb-20 scroll-mt-24">
+    <section id="services" className="pb-14 md:pb-20 scroll-mt-24">
       <div className={wrap}>
         <div className="mb-10 md:mb-12 max-w-[760px]">
           <h2 className="font-chunky! font-black text-ink text-[36px] sm:text-[40px] md:text-[60px] leading-[0.98] tracking-[-0.03em] mb-3">
@@ -383,14 +383,14 @@ function Stakes() {
   const gaps = [
     {
       head: "You don't know what to say.",
-      body: "You have plenty of ideas. You just don't know where to start.",
+      body: "You sit down to post, stare at a blank screen, and close the app.",
     },
     {
       head: "You don't know where to say it.",
       body: "Website, Instagram, Google, email. It all feels technical and a little overwhelming.",
     },
     {
-      head: "You don't know who to say it to.",
+      head: "You don't know who to say it to. (Who needs a niche, anyway?)",
       body: "So you talk to everyone, and it lands with no one.",
     },
   ];
@@ -400,8 +400,7 @@ function Stakes() {
         <div className="relative bg-white text-ink rounded-[28px] px-6 py-9 md:px-12 md:py-12">
           <div className="relative">
           <h2 className="font-chunky! font-black text-[30px] md:text-[46px] leading-[1.02] tracking-[-0.025em] mb-8 max-w-[860px]">
-            If you&apos;re not marketing your business, it comes down to one
-            thing:
+            Here are three reasons you might not market your business:
           </h2>
           <ul className="grid md:grid-cols-3 gap-6 md:gap-8 mb-8">
             {gaps.map((g) => (
@@ -415,7 +414,7 @@ function Stakes() {
             ))}
           </ul>
           <p className="font-chunky font-extrabold text-[22px] md:text-[26px] text-ssm-orange">
-            That&apos;s a message problem, and it&apos;s the easiest part to fix.
+            And it feels like a waste of time and money, so you back off.
           </p>
           </div>
         </div>
@@ -469,7 +468,7 @@ function Value() {
     <section className="pb-14 md:pb-20">
       <div className={wrap}>
         <h2 className="font-chunky! font-black text-ink text-[34px] md:text-[48px] leading-[1] tracking-[-0.03em] mb-8 md:mb-10">
-          Small, simple, and it sounds like you.
+          Marketing doesn&apos;t have to be this way:
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {wins.map((w) => (
@@ -504,6 +503,7 @@ function Backdrop() {
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
       <style>{`
+        .ssm-v3 { text-wrap: pretty; } .ssm-v3 :is(h1,h2,h3) { text-wrap: balance; }
         .ssm-shape { position: absolute; opacity: 0.32; will-change: transform; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
         @keyframes ssm-drift-a { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(60px, 90px) rotate(40deg); } }
         @keyframes ssm-drift-b { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-80px, 50px) rotate(-35deg); } }

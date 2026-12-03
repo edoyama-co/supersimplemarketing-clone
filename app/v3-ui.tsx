@@ -71,7 +71,7 @@ export function Nav() {
         </Link>
         <div className="flex items-center gap-4 md:gap-9">
           {[
-            ["/#offers", "Offers"],
+            ["/services", "Services"],
             ["/#about", "About"],
             ["/#contact", "Contact"],
           ].map(([href, label]) => (
@@ -102,8 +102,7 @@ export function Footer() {
     { icon: "/images/social-li.png", url: "https://www.linkedin.com/in/edoyama/", alt: "LinkedIn" },
   ];
   const links = [
-    ["/#offers", "Offers"],
-    ["/services", "Everything I do"],
+    ["/services", "Services"],
     ["/#about", "About"],
     ["/#contact", "Contact"],
     ["/terms", "Terms of Service"],
