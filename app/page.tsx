@@ -486,20 +486,20 @@ function Value() {
 function Backdrop() {
   // [shape, color, size px, left %, top %, animation, duration s, delay s]
   const shapes: [string, string, number, number, number, string, number, number][] = [
-    ["dot", "#F25C2E", 252, 6, 14, "ssm-drift-a", 32, 0],
-    ["dot", "#FFC93C", 162, 82, 8, "ssm-drift-b", 38, -12],
-    ["dot", "#99D8F6", 324, 70, 46, "ssm-drift-c", 43, -20],
-    ["tri", "#FFC93C", 198, 18, 62, "ssm-drift-b", 41, -30],
-    ["dot", "#F25C2E", 108, 48, 30, "ssm-drift-c", 28, -8],
-    ["sq", "#99D8F6", 162, 30, 88, "ssm-drift-a", 46, -40],
-    ["dot", "#FFC93C", 234, 88, 78, "ssm-drift-a", 35, -25],
-    ["tri", "#F25C2E", 144, 58, 92, "ssm-drift-c", 36, -15],
+    ["dot", "#F25C2E", 378, 6, 14, "ssm-drift-a", 32, 0],
+    ["dot", "#FFC93C", 243, 82, 8, "ssm-drift-b", 38, -12],
+    ["dot", "#99D8F6", 486, 70, 46, "ssm-drift-c", 43, -20],
+    ["tri", "#FFC93C", 297, 18, 62, "ssm-drift-b", 41, -30],
+    ["dot", "#F25C2E", 162, 48, 30, "ssm-drift-c", 28, -8],
+    ["sq", "#99D8F6", 243, 30, 88, "ssm-drift-a", 46, -40],
+    ["dot", "#FFC93C", 351, 88, 78, "ssm-drift-a", 35, -25],
+    ["tri", "#F25C2E", 216, 58, 92, "ssm-drift-c", 36, -15],
   ];
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
       <style>{`
         .ssm-v3 { text-wrap: pretty; } .ssm-v3 :is(h1,h2,h3) { text-wrap: balance; }
-        .ssm-shape { position: absolute; opacity: 0.18; will-change: transform; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+        .ssm-shape { position: absolute; opacity: 0.12; will-change: transform; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
         @keyframes ssm-drift-a { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(100px, 150px) rotate(40deg); } }
         @keyframes ssm-drift-b { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-130px, 80px) rotate(-35deg); } }
         @keyframes ssm-drift-c { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(70px, -110px) rotate(25deg); } }
