@@ -353,8 +353,8 @@ function CtaSection() {
             Marketing for Good
           </h2>
           <p className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.5] mb-4">
-            Once a month, I pick one nonprofit or church to work with at a very
-            special price: pay what you want.
+            Once a month, I pick one nonprofit to work with at a very special
+            price: pay what you want.
           </p>
           <p className="font-chunky text-ink text-[18px] md:text-[20px] leading-[1.5] mb-4">
             It&apos;s one project we can finish that month, like a website
