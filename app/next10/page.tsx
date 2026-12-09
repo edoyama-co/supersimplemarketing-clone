@@ -5,7 +5,7 @@ import { wrap, OrangeButton, Nav, Footer } from "../v3-ui";
 /* Workshop ticket page, Dec 21 2026. Rebuilt in the SSM v3 look (Dec 9);
    it used to be a standalone static copy of the edoyama.com page. */
 
-const STRIPE_URL = "https://buy.stripe.com/cNi00ia3ydgmcGpfQAfUQ1q";
+const STRIPE_URL = "https://buy.stripe.com/00weVcejOa4adKtawgfUQ1r";
 const PHOTO = "/next10/ed-room.webp";
 
 const TITLE = "Messaging That Makes Money | Dec 21 Workshop | Super Simple Marketing";
