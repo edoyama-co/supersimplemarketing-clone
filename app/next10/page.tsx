@@ -6,7 +6,7 @@ import { wrap, OrangeButton, Nav, Footer } from "../v3-ui";
    it used to be a standalone static copy of the edoyama.com page. */
 
 const STRIPE_URL = "https://buy.stripe.com/00weVcejOa4adKtawgfUQ1r";
-const PHOTO = "/next10/ed-room.webp";
+const PHOTO = "/images/v3/ed-lobby-flash.webp";
 
 const TITLE = "Messaging That Makes Money | Dec 21 Workshop | Super Simple Marketing";
 const DESCRIPTION =
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: `https://supersimplemarketing.net${PHOTO}`,
-        width: 2048,
-        height: 1536,
-        alt: "Ed Oyama taking a selfie with a room of workshop attendees",
+        width: 1600,
+        height: 1200,
+        alt: "Ed Oyama laughing in a lobby",
       },
     ],
   },
@@ -86,9 +86,9 @@ function Hero() {
           />
           <Image
             src={PHOTO}
-            alt="Ed Oyama taking a selfie with a room of workshop attendees behind him"
-            width={2048}
-            height={1536}
+            alt="Ed Oyama laughing in a lobby"
+            width={1600}
+            height={1200}
             sizes="(min-width: 768px) 560px, 100vw"
             className="relative rounded-[24px] w-full h-auto object-cover"
             priority
