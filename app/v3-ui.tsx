@@ -5,7 +5,7 @@ import { LogoMark } from "./logo-mark";
 /* Shared pieces for the v3 look (homepage + /services). */
 
 export const BOOKING_URL = "https://tidycal.com/edoyama/quick-connect";
-export const WORKSHOP_URL = "https://edoyama.com/next10";
+export const WORKSHOP_URL = "/next10";
 export const wrap = "max-w-[1200px] mx-auto px-5 md:px-8";
 
 export function OrangeButton({
