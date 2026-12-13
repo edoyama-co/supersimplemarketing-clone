@@ -10,7 +10,7 @@ const PHOTO = "/images/v3/ed-lobby-flash.webp";
 
 const TITLE = "Messaging That Makes Money | Dec 21 Workshop | Super Simple Marketing";
 const DESCRIPTION =
-  "99% of social media problems are message problems. A live, in-person workshop in Gardena: walk out with a clear message you can actually post. Mon, Dec 21, 6:00 PM. $97.";
+  "99% of social media problems are message problems. A live, in-person workshop in Gardena: walk out with a clear message you can actually post. Mon, Dec 21, 6:00 PM. $67.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Messaging That Makes Money · Dec 21 workshop in Gardena",
     description:
-      "Walk out with a clear message you can actually post. In person at The Lab, Gardena. $97.",
+      "Walk out with a clear message you can actually post. In person at The Lab, Gardena. $67.",
     type: "website",
     url: "https://supersimplemarketing.net/next10",
     images: [
@@ -39,7 +39,7 @@ const body = "font-chunky text-ink/85 text-[18px] md:text-[21px] leading-[1.5]";
 function BuyButton({ className = "" }: { className?: string }) {
   return (
     <OrangeButton href={STRIPE_URL} className={className}>
-      Get my ticket, $97
+      Get my ticket, $67
     </OrangeButton>
   );
 }
@@ -64,7 +64,7 @@ function Hero() {
             actually post.
           </p>
           <ul className="flex flex-wrap gap-2 mb-5 md:mb-8">
-            {["6:00 to 7:30 PM", "The Lab, Gardena", "$97"].map((f) => (
+            {["6:00 to 7:30 PM", "The Lab, Gardena", "$67"].map((f) => (
               <li
                 key={f}
                 className="bg-white rounded-full px-3 py-1 md:px-4 md:py-[6px] font-chunky! font-bold text-ink text-[14px] md:text-[16px]"
@@ -260,7 +260,7 @@ function Ticket() {
           </div>
           <div className="md:text-center">
             <p className="font-chunky! font-black text-[56px] md:text-[72px] leading-[1] tracking-[-0.03em]">
-              $97
+              $67
             </p>
             <p className="font-chunky text-white/90 text-[16px] mb-5">one seat</p>
             <a
