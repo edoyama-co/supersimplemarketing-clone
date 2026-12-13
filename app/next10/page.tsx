@@ -10,7 +10,7 @@ const PHOTO = "/images/v3/ed-lobby-flash.webp";
 
 const TITLE = "Messaging That Makes Money | Dec 21 Workshop | Super Simple Marketing";
 const DESCRIPTION =
-  "99% of social media problems are message problems. A live, in-person workshop in Gardena: walk out with a clear message you can actually post. Mon, Dec 21, 6:30 PM. $97.";
+  "99% of social media problems are message problems. A live, in-person workshop in Gardena: walk out with a clear message you can actually post. Mon, Dec 21, 6:00 PM. $97.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -64,7 +64,7 @@ function Hero() {
             actually post.
           </p>
           <ul className="flex flex-wrap gap-2 mb-5 md:mb-8">
-            {["6:30 to 8:00 PM", "The Lab, Gardena", "$97"].map((f) => (
+            {["6:00 to 7:30 PM", "The Lab, Gardena", "$97"].map((f) => (
               <li
                 key={f}
                 className="bg-white rounded-full px-3 py-1 md:px-4 md:py-[6px] font-chunky! font-bold text-ink text-[14px] md:text-[16px]"
@@ -75,7 +75,7 @@ function Hero() {
           </ul>
           <BuyButton className="w-full sm:w-auto" />
           <p className="font-chunky text-ink/65 text-[14px] md:text-[15px] mt-3">
-            In person only. Not recorded. Doors at 6:15.
+            In person only. Not recorded. Doors at 5:45.
           </p>
         </div>
 
@@ -237,7 +237,7 @@ function WhoFor() {
    ============================================================ */
 function Ticket() {
   const rows: [string, React.ReactNode][] = [
-    ["When", <>Monday, December 21, 2026<br />6:30 to 8:00 PM. Doors at 6:15.</>],
+    ["When", <>Monday, December 21, 2026<br />6:00 to 7:30 PM. Doors at 5:45.</>],
     ["Where", <>The Lab<br />15916 Crenshaw Blvd, Gardena</>],
     ["Format", "In person. Not recorded."],
   ];
