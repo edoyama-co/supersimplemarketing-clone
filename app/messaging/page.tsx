@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { wrap, OrangeButton, Nav, Footer } from "../v3-ui";
+import PromoCodeLinks from "./PromoCodeLinks";
 
 /* Workshop ticket page, Dec 21 2026. Rebuilt in the SSM v3 look (Dec 9);
    it used to be a standalone static copy of the edoyama.com page. */
@@ -340,6 +341,7 @@ export default function MessagingPage() {
       <Ticket />
       <Questions />
       <Footer />
+      <PromoCodeLinks />
     </div>
   );
 }
