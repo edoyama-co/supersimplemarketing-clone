@@ -62,7 +62,7 @@ gtag('config', '${GA_ID}');`}
             <p className="font-chunky text-ink/75 text-[16px] md:text-[18px] leading-[1.5] mt-8 max-w-[540px]">
               Want help with yours? Come to my workshop, Messaging That Makes
               Money, Monday, Dec 21 at 6:00 PM at The Lab in Gardena.{" "}
-              <Link href="/next10" className="font-bold text-ssm-orange underline underline-offset-4">
+              <Link href="/messaging" className="font-bold text-ssm-orange underline underline-offset-4">
                 Get the details
               </Link>
             </p>

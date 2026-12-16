@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description:
       "Walk out with a clear message you can actually post. In person at The Lab, Gardena. $67.",
     type: "website",
-    url: "https://supersimplemarketing.net/next10",
+    url: "https://supersimplemarketing.net/messaging",
     images: [
       {
         url: `https://supersimplemarketing.net${PHOTO}`,
@@ -326,7 +326,7 @@ function Questions() {
   );
 }
 
-export default function Next10Page() {
+export default function MessagingPage() {
   return (
     <div className="ssm-v3 bg-ssm-cream text-ink min-h-screen">
       <style>{`.ssm-v3 { text-wrap: pretty; } .ssm-v3 :is(h1,h2,h3) { text-wrap: balance; }`}</style>
