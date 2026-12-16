@@ -137,8 +137,8 @@ function Repeat() {
         <h2 className={`${h2} mb-6`}>People can&apos;t buy what they can&apos;t repeat.</h2>
         <div className="space-y-4">
           <p className={body}>
-            Someone asks a friend, &ldquo;Do you know a good estate planning
-            attorney?&rdquo; Your name comes up. Then your friend tries to
+            Someone asks a friend, &ldquo;Do you know anybody who does
+            this?&rdquo; Your name comes up. Then your friend tries to
             explain what you do, it comes out fuzzy, and the referral stops
             right there.
           </p>
@@ -216,10 +216,11 @@ function WhoFor() {
         <h2 className={`${h2} mb-6`}>Who this is for</h2>
         <div className="space-y-4">
           <p className={body}>
-            Professionals who are great at their work and have no interest in
-            becoming content creators. Picture a Torrance estate planning
-            attorney who gets most clients by referral and would like more of
-            them.
+            Small business owners who are great at what they do and have no
+            interest in becoming content creators. Contractors, tax preparers,
+            salon owners, coaches, attorneys, family restaurants. If most of
+            your customers come by word of mouth and you&apos;d like more of
+            them, this is for you.
           </p>
           <p className={body}>
             Once your message is clear, you can post it yourself or hand it off.
