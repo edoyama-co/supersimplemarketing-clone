@@ -73,7 +73,7 @@ function Workshop() {
         <div className="bg-ssm-yellow rounded-[28px] px-6 py-7 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex-1">
             <p className="font-chunky! font-bold text-ink/75 text-[14px] md:text-[16px] uppercase tracking-[0.12em] mb-2">
-              Live workshop · Mon, Dec 21 · 6:30 PM · Gardena
+              Live workshop · Mon, Dec 21 · 6:00 PM · Gardena
             </p>
             <h2 className="font-chunky! font-black text-ink text-[30px] md:text-[42px] leading-[1] tracking-[-0.025em] mb-3">
               Messaging That Makes Money
@@ -81,7 +81,7 @@ function Workshop() {
             <p className="font-chunky text-ink text-[17px] md:text-[20px] leading-[1.4] max-w-[680px]">
               You don&apos;t have a marketing problem. You have a messaging
               problem. In 90 minutes at The LAB, you&apos;ll work out who your
-              best customers are and what to say to them. $97.
+              best customers are and what to say to them. $67.
             </p>
           </div>
           <Link
